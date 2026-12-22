@@ -90,3 +90,24 @@ for l in es fr de pt-BR; do
   shot "$l-out" -demo hold -t 91 -AppleLanguages "($l)"
   for p in shells settings unlock privacy widgets; do shot "$l-$p" -demo home -t 2 -page "$p" -days 21 -AppleLanguages "($l)"; done
 done
+
+# The six App Store pictures in each language, on the iPad and then on the big iPhone.
+stores() {
+  xcrun simctl status_bar "$sim" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+  for l in en es fr de pt-BR; do
+    shot "store-$1-$l-1" -demo eat -t 2.4 -unlocked YES -AppleLanguages "($l)"
+    shot "store-$1-$l-2" -demo home -t 2 -days 21 -unlocked YES -AppleLanguages "($l)"
+    shot "store-$1-$l-3" -demo hold -t 10 -unlocked YES -AppleLanguages "($l)"
+    shot "store-$1-$l-4" -demo write -t 2 -unlocked YES -AppleLanguages "($l)"
+    shot "store-$1-$l-5" -demo home -t 2 -page shells -days 45 -unlocked YES -AppleLanguages "($l)"
+    shot "store-$1-$l-6" -demo home -t 2 -page widgets -days 21 -unlocked YES -AppleLanguages "($l)"
+  done
+}
+stores ipad
+xcrun simctl shutdown "$sim"
+big=$(xcrun simctl list devicetypes | grep -E "iPhone .*Pro Max" | tail -1 | sed -E 's/.*\((com[^)]*)\).*/\1/')
+sim=$(xcrun simctl create big "$big")
+xcrun simctl boot "$sim"
+xcrun simctl bootstatus "$sim" -b
+xcrun simctl install "$sim" "$app"
+stores iphone
