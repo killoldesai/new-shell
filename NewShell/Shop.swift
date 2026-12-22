@@ -138,7 +138,7 @@ struct UnlockPage: View {
         let shell = Rules.shells[i]
         return HStack(spacing: 14) {
             Image(decorative: store.colour.picture("thumb\(i + 1)")).resizable().frame(width: 44, height: 44).clipShape(Circle())
-            sideBySide(size) {
+            sideBySide(size).callAsFunction {
                 Text(shell.title)
                 if !size.isAccessibilitySize { Spacer() }
                 Text(shell.days <= store.progress.totalDays ? tr("Ready now") : tr("at \(shell.days) days")).font(.subheadline).foregroundStyle(Color.mist)

@@ -291,7 +291,7 @@ struct ShellsPage: View {
         return HStack(spacing: 14) {
             Image(decorative: store.colour.picture("thumb\(number)")).resizable().frame(width: 50, height: 50).clipShape(Circle())
                 .opacity(had ? 1 : 0.55)
-            sideBySide(size) {
+            sideBySide(size).callAsFunction {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(shell.title)
                     Text(shell.days == 0 ? tr("The start") : dayCount(shell.days)).font(.footnote).foregroundStyle(Color.mist)

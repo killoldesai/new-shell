@@ -29,10 +29,12 @@ jobs:
           set -o pipefail
           xcodebuild test -project NewShell.xcodeproj -scheme NewShell -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|warning: .*NewShell|Test Case|TEST|BUILD" || { tail -40 build.log; exit 1; }
       - name: Build the App Store version
+        if: ${{ !cancelled() }}
         run: |
           set -o pipefail
           xcodebuild build -project NewShell.xcodeproj -scheme NewShell -configuration Release -destination "generic/platform=iOS" -derivedDataPath release CODE_SIGNING_ALLOWED=NO | tee release.log | grep -E "error:|warning: .*NewShell|BUILD" || { tail -40 release.log; exit 1; }
       - name: Take pictures
+        if: ${{ !cancelled() && hashFiles('build/Build/Products/Debug-iphonesimulator/NewShell.app/Info.plist') != '' }}
         run: bash ci/shots.sh "$SIM" build/Build/Products/Debug-iphonesimulator/NewShell.app
       - uses: actions/upload-artifact@v4
         if: always()
