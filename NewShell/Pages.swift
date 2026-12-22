@@ -184,12 +184,7 @@ struct ShellsPage: View {
         let p = store.progress
         PageFrame(title: "Shells") {
             VStack(alignment: .leading, spacing: 0) {
-                Color.clear.frame(height: 264)
-                    .overlay(alignment: .top) {
-                        HomePicture(shell: store.homeShell, k: 0.65).offset(y: -304)
-                    }
-                    .clipShape(.rect(cornerRadius: 18))
-                    .accessibilityElement().accessibilityLabel("\(store.state.crabName) in the \(store.home.name)")
+                HomeWindow(shell: store.homeShell, height: 280, top: 466, label: "\(store.state.crabName) in the \(store.home.name)")
                 Text(store.home.title).font(.display(24, .title2)).padding(.top, 16)
                 Text("\(plural(p.totalDays, "day")) in total. You never lose a shell.").foregroundStyle(Color.mist).padding(.bottom, 10)
                 ForEach(Array(Rules.shells.enumerated()), id: \.offset) { i, shell in

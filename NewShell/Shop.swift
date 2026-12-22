@@ -108,10 +108,7 @@ struct UnlockPage: View {
     var body: some View {
         PageFrame(title: "More shells") {
             VStack(alignment: .leading, spacing: 0) {
-                Color.clear.frame(height: 184)
-                    .overlay(alignment: .top) { HomePicture(shell: 9, k: 0.65).offset(y: -358) }
-                    .clipShape(.rect(cornerRadius: 18))
-                    .accessibilityElement().accessibilityLabel("\(store.state.crabName) in the pearl palace")
+                HomeWindow(shell: 9, height: 184, top: 551, label: "\(store.state.crabName) in the pearl palace")
                 Text("Five more homes for \(store.state.crabName)").font(.display(24, .title2)).padding(.top, 16)
                 Text("Your days keep counting either way.").foregroundStyle(Color.mist).padding(.bottom, 10)
                 ForEach(Store.freeShells..<Rules.shells.count, id: \.self) { i in row(i) }

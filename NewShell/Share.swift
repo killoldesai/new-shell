@@ -17,6 +17,25 @@ struct HomePicture: View {
     }
 }
 
+/// A wide window onto a home. It fills the page on every iPhone.
+struct HomeWindow: View {
+    let shell: Int
+    let height: Double
+    /// First scene line to show.
+    let top: Double
+    let label: String
+
+    var body: some View {
+        GeometryReader { geo in
+            let k = max(geo.size.width / 576, 0.1)
+            HomePicture(shell: shell, k: k).offset(y: -top * k)
+        }
+        .frame(height: height)
+        .clipShape(.rect(cornerRadius: 18))
+        .accessibilityElement(children: .ignore).accessibilityLabel(label)
+    }
+}
+
 /// The number on the moon.
 struct MoonText: View {
     let n: Int
