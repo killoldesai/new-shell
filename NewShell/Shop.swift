@@ -112,7 +112,7 @@ struct UnlockPage: View {
             VStack(alignment: .leading, spacing: 0) {
                 HomeWindow(shell: 9, colour: store.colour, top: 551, lines: 300, label: tr("\(store.state.crabName) in the \(Rules.shells[8].name)"))
                 Text("Five more homes for \(store.state.crabName)").font(.display(24, .title2)).padding(.top, 16)
-                Text("Plus four more crab colours. Your days keep counting either way.").foregroundStyle(Color.mist).padding(.bottom, 10)
+                Text("Plus four more crab colors. Your days keep counting either way.").foregroundStyle(Color.mist).padding(.bottom, 10)
                 ForEach(Store.freeShells..<Rules.shells.count, id: \.self) { i in row(i) }
                 Button { Task { await shop.buy() } } label: {
                     if shop.busy || loading { ProgressView().tint(Color.ink) } else { Text(shop.price.map { tr("Unlock for \($0)") } ?? tr("Try again")) }

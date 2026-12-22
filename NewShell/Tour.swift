@@ -25,7 +25,7 @@ struct Tour {
         Tip(spot: .next, head: tr("Your next shell"), words: tr("Keep going and I move somewhere nicer.")),
         Tip(spot: .feed, head: tr("Feed me"), words: tr("Want to text your ex? Give it to me instead.")),
         Tip(spot: .hold, head: tr("Hold on"), words: tr("When it gets hard, I hide for 90 seconds. Breathe with me.")),
-        Tip(spot: .menu, head: tr("Settings"), words: tr("Change my name, my colour and your widgets here.")),
+        Tip(spot: .menu, head: tr("Settings"), words: tr("Change my name, my color and your widgets here.")),
     ])
     static let shells = Tour(id: "shells", tips: [
         Tip(spot: .home, head: tr("My home"), words: tr("This is where I live now.")),
@@ -33,7 +33,7 @@ struct Tour {
         Tip(spot: .share, head: tr("Show me off"), words: tr("Make a picture to share. It never shows what you fed me.")),
     ])
     static let settings = Tour(id: "settings", tips: [
-        Tip(spot: .look, head: tr("About me"), words: tr("Pick my name and colour, or fix the date.")),
+        Tip(spot: .look, head: tr("About me"), words: tr("Pick my name and color, or fix the date.")),
         Tip(spot: .widgets, head: tr("Widgets"), words: tr("Keep me on your home screen, or switch me off.")),
         Tip(spot: .help, head: tr("Real people"), words: tr("Free support in your country, any time.")),
     ])

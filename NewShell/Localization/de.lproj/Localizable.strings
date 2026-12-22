@@ -42,7 +42,7 @@
 "We talked or texted" = "Wir haben geredet oder geschrieben";
 "Start a new day one. The days you have still count for shells." = "Ein neuer erster Tag. Deine bisherigen Tage zählen weiter für die Häuser.";
 "Today stays day one." = "Heute bleibt der erste Tag.";
-"Still my favourite human. Same shell, new day." = "Immer noch mein Lieblingsmensch. Gleiches Haus, neuer Tag.";
+"Still my favorite human. Same shell, new day." = "Immer noch mein Lieblingsmensch. Gleiches Haus, neuer Tag.";
 "It was necessary" = "Es war nötig";
 "Children, work, money or legal. Your days stay the same." = "Kinder, Arbeit, Geld oder Rechtliches. Deine Tage bleiben gleich.";
 "That one doesn't count. You're doing fine." = "Das zählt nicht. Du machst das gut.";
@@ -58,7 +58,7 @@
 "Ready to unlock" = "Zum Freischalten";
 "Settings" = "Einstellungen";
 "Crab's name" = "Name der Krabbe";
-"Crab's colour" = "Farbe der Krabbe";
+"Crab's color" = "Farbe der Krabbe";
 "Last contact" = "Letzter Kontakt";
 "Evening reminder" = "Erinnerung am Abend";
 "Only says \"Your crab is awake.\"" = "Sagt nur „Deine Krabbe ist wach.“";
@@ -78,7 +78,7 @@
 "Not now" = "Nicht jetzt";
 "Turn on notifications for New Shell to get the evening reminder." = "Schalte Mitteilungen für New Shell ein, um die Erinnerung am Abend zu bekommen.";
 "%@ in %@" = "%@: %@";
-"This colour comes with the last five shells, in one payment." = "Diese Farbe gibt es zusammen mit den letzten fünf Häusern, mit einer Zahlung.";
+"This color comes with the last five shells, in one payment." = "Diese Farbe gibt es zusammen mit den letzten fünf Häusern, mit einer Zahlung.";
 "See the offer" = "Angebot ansehen";
 "Locked" = "Gesperrt";
 "What you type" = "Was du schreibst";
@@ -129,7 +129,7 @@
 "No earlier purchase found on this Apple account." = "Kein früherer Kauf mit diesem Apple Account gefunden.";
 "More shells" = "Mehr Häuser";
 "Five more homes for %@" = "Fünf weitere Häuser für %@";
-"Plus four more crab colours. Your days keep counting either way." = "Dazu vier weitere Krabbenfarben. Deine Tage zählen so oder so weiter.";
+"Plus four more crab colors. Your days keep counting either way." = "Dazu vier weitere Krabbenfarben. Deine Tage zählen so oder so weiter.";
 "Unlock for %@" = "Freischalten für %@";
 "Try again" = "Noch einmal";
 "Pay once. No subscription. Feeding, Hold on and your day count are always free." = "Einmal zahlen. Kein Abo. Füttern, „Warte“ und deine Tage sind immer kostenlos.";
@@ -169,7 +169,7 @@
 "Feed me" = "Fütter mich";
 "Want to text your ex? Give it to me instead." = "Willst du dem Ex schreiben? Gib es lieber mir.";
 "When it gets hard, I hide for 90 seconds. Breathe with me." = "Wenn es schwer wird, verstecke ich mich 90 Sekunden. Atme mit mir.";
-"Change my name, my colour and your widgets here." = "Hier änderst du meinen Namen, meine Farbe und deine Widgets.";
+"Change my name, my color and your widgets here." = "Hier änderst du meinen Namen, meine Farbe und deine Widgets.";
 "My home" = "Mein Zuhause";
 "This is where I live now." = "Hier wohne ich gerade.";
 "What comes next" = "Was als Nächstes kommt";
@@ -177,7 +177,7 @@
 "Show me off" = "Zeig mich herum";
 "Make a picture to share. It never shows what you fed me." = "Mach ein Bild zum Teilen. Es zeigt nie, was du mir gegeben hast.";
 "About me" = "Über mich";
-"Pick my name and colour, or fix the date." = "Wähle meinen Namen und meine Farbe oder korrigiere das Datum.";
+"Pick my name and color, or fix the date." = "Wähle meinen Namen und meine Farbe oder korrigiere das Datum.";
 "Widgets" = "Widgets";
 "Keep me on your home screen, or switch me off." = "Behalte mich auf dem Home-Bildschirm oder schalte mich aus.";
 "Real people" = "Echte Menschen";

@@ -42,7 +42,7 @@ What kind of contact was it?|¿Qué tipo de contacto fue?|Quel genre de contact 
 We talked or texted|Hablamos o nos escribimos|On s'est parlé ou écrit|Wir haben geredet oder geschrieben|A gente falou ou trocou mensagem
 Start a new day one. The days you have still count for shells.|Empieza un nuevo primer día. Los días que llevas siguen contando para las conchas.|Tu repars au premier jour. Tes jours comptent toujours pour les coquilles.|Ein neuer erster Tag. Deine bisherigen Tage zählen weiter für die Häuser.|Comece um novo primeiro dia. Os dias que você já tem continuam valendo para as conchas.
 Today stays day one.|Hoy sigue siendo el primer día.|Aujourd'hui reste le premier jour.|Heute bleibt der erste Tag.|Hoje continua sendo o primeiro dia.
-Still my favourite human. Same shell, new day.|Sigues siendo mi humano favorito. Misma concha, nuevo día.|Toujours mon humain préféré. Même coquille, nouveau jour.|Immer noch mein Lieblingsmensch. Gleiches Haus, neuer Tag.|Continua sendo meu humano favorito. Mesma concha, novo dia.
+Still my favorite human. Same shell, new day.|Sigues siendo mi humano favorito. Misma concha, nuevo día.|Toujours mon humain préféré. Même coquille, nouveau jour.|Immer noch mein Lieblingsmensch. Gleiches Haus, neuer Tag.|Continua sendo meu humano favorito. Mesma concha, novo dia.
 It was necessary|Era necesario|C'était nécessaire|Es war nötig|Foi necessário
 Children, work, money or legal. Your days stay the same.|Hijos, trabajo, dinero o temas legales. Tus días no cambian.|Enfants, travail, argent ou justice. Tes jours ne changent pas.|Kinder, Arbeit, Geld oder Rechtliches. Deine Tage bleiben gleich.|Filhos, trabalho, dinheiro ou justiça. Seus dias não mudam.
 That one doesn't count. You're doing fine.|Eso no cuenta. Vas bien.|Ça ne compte pas. Tu t'en sors bien.|Das zählt nicht. Du machst das gut.|Isso não conta. Você está indo bem.
@@ -58,7 +58,7 @@ Lived in|Ya vivió aquí|Déjà habitée|Schon bewohnt|Já morou aqui
 Ready to unlock|Para desbloquear|À débloquer|Zum Freischalten|Para desbloquear
 Settings|Ajustes|Réglages|Einstellungen|Ajustes
 Crab's name|Nombre del cangrejo|Nom du crabe|Name der Krabbe|Nome do caranguejo
-Crab's colour|Color del cangrejo|Couleur du crabe|Farbe der Krabbe|Cor do caranguejo
+Crab's color|Color del cangrejo|Couleur du crabe|Farbe der Krabbe|Cor do caranguejo
 Last contact|Último contacto|Dernier contact|Letzter Kontakt|Último contato
 Evening reminder|Aviso de la noche|Rappel du soir|Erinnerung am Abend|Lembrete da noite
 Only says "Your crab is awake."|Solo dice «Tu cangrejo está despierto».|Dit seulement « Ton crabe est réveillé ».|Sagt nur „Deine Krabbe ist wach.“|Só diz "Seu caranguejo está acordado".
@@ -78,7 +78,7 @@ Open Settings|Abrir Ajustes|Ouvrir Réglages|Einstellungen öffnen|Abrir Ajustes
 Not now|Ahora no|Plus tard|Nicht jetzt|Agora não
 Turn on notifications for New Shell to get the evening reminder.|Activa las notificaciones de New Shell para recibir el aviso de la noche.|Active les notifications de New Shell pour recevoir le rappel du soir.|Schalte Mitteilungen für New Shell ein, um die Erinnerung am Abend zu bekommen.|Ative as notificações do New Shell para receber o lembrete da noite.
 %@ in %@|%@: %@|%@ : %@|%@: %@|%@: %@
-This colour comes with the last five shells, in one payment.|Este color viene con las últimas cinco conchas, en un solo pago.|Cette couleur vient avec les cinq dernières coquilles, en un seul paiement.|Diese Farbe gibt es zusammen mit den letzten fünf Häusern, mit einer Zahlung.|Esta cor vem com as últimas cinco conchas, em um só pagamento.
+This color comes with the last five shells, in one payment.|Este color viene con las últimas cinco conchas, en un solo pago.|Cette couleur vient avec les cinq dernières coquilles, en un seul paiement.|Diese Farbe gibt es zusammen mit den letzten fünf Häusern, mit einer Zahlung.|Esta cor vem com as últimas cinco conchas, em um só pagamento.
 See the offer|Ver la oferta|Voir l'offre|Angebot ansehen|Ver a oferta
 Locked|Bloqueado|Verrouillé|Gesperrt|Bloqueado
 What you type|Lo que escribes|Ce que tu écris|Was du schreibst|O que você escreve
@@ -129,7 +129,7 @@ The purchase didn't finish. Please try again.|La compra no se completó. Intént
 No earlier purchase found on this Apple account.|No hay compras anteriores en esta cuenta de Apple.|Aucun achat trouvé sur ce compte Apple.|Kein früherer Kauf mit diesem Apple Account gefunden.|Nenhuma compra anterior nesta conta Apple.
 More shells|Más conchas|Plus de coquilles|Mehr Häuser|Mais conchas
 Five more homes for %@|Cinco casas más para %@|Cinq autres maisons pour %@|Fünf weitere Häuser für %@|Mais cinco casas para %@
-Plus four more crab colours. Your days keep counting either way.|Y cuatro colores más para el cangrejo. Tus días siguen contando igual.|Et quatre couleurs de crabe en plus. Tes jours comptent dans tous les cas.|Dazu vier weitere Krabbenfarben. Deine Tage zählen so oder so weiter.|E mais quatro cores de caranguejo. Seus dias continuam contando de qualquer jeito.
+Plus four more crab colors. Your days keep counting either way.|Y cuatro colores más para el cangrejo. Tus días siguen contando igual.|Et quatre couleurs de crabe en plus. Tes jours comptent dans tous les cas.|Dazu vier weitere Krabbenfarben. Deine Tage zählen so oder so weiter.|E mais quatro cores de caranguejo. Seus dias continuam contando de qualquer jeito.
 Unlock for %@|Desbloquear por %@|Débloquer pour %@|Freischalten für %@|Desbloquear por %@
 Try again|Reintentar|Réessayer|Noch einmal|Tentar de novo
 Pay once. No subscription. Feeding, Hold on and your day count are always free.|Pagas una vez. Sin suscripción. Darle de comer, «Espera» y tus días son siempre gratis.|Tu paies une fois. Pas d'abonnement. Nourrir le crabe, « Attends » et tes jours restent gratuits.|Einmal zahlen. Kein Abo. Füttern, „Warte“ und deine Tage sind immer kostenlos.|Pague uma vez. Sem assinatura. Alimentar, "Espera" e seus dias são sempre grátis.
@@ -169,7 +169,7 @@ Keep going and I move somewhere nicer.|Sigue así y me mudo a un sitio mejor.|Co
 Feed me|Dame de comer|Nourris-moi|Fütter mich|Me alimente
 Want to text your ex? Give it to me instead.|¿Quieres escribirle a tu ex? Mejor dámelo a mí.|Envie d'écrire à ton ex ? Donne-le-moi plutôt.|Willst du dem Ex schreiben? Gib es lieber mir.|Quer mandar mensagem pro ex? Manda pra mim.
 When it gets hard, I hide for 90 seconds. Breathe with me.|Cuando se ponga difícil, me escondo 90 segundos. Respira conmigo.|Quand c'est dur, je me cache 90 secondes. Respire avec moi.|Wenn es schwer wird, verstecke ich mich 90 Sekunden. Atme mit mir.|Quando ficar difícil, eu me escondo por 90 segundos. Respire comigo.
-Change my name, my colour and your widgets here.|Aquí cambias mi nombre, mi color y tus widgets.|Change ici mon nom, ma couleur et tes widgets.|Hier änderst du meinen Namen, meine Farbe und deine Widgets.|Mude aqui o meu nome, a minha cor e os seus widgets.
+Change my name, my color and your widgets here.|Aquí cambias mi nombre, mi color y tus widgets.|Change ici mon nom, ma couleur et tes widgets.|Hier änderst du meinen Namen, meine Farbe und deine Widgets.|Mude aqui o meu nome, a minha cor e os seus widgets.
 My home|Mi casa|Ma maison|Mein Zuhause|Minha casa
 This is where I live now.|Aquí vivo ahora.|C'est là que je vis maintenant.|Hier wohne ich gerade.|É aqui que eu moro agora.
 What comes next|Lo que viene|La suite|Was als Nächstes kommt|O que vem depois
@@ -177,7 +177,7 @@ Each one opens as your days add up.|Cada una se abre a medida que sumas días.|C
 Show me off|Presúmeme|Montre-moi|Zeig mich herum|Me exiba
 Make a picture to share. It never shows what you fed me.|Haz una imagen para compartir. Nunca muestra lo que me diste.|Crée une image à partager. Elle ne montre jamais ce que tu m'as donné.|Mach ein Bild zum Teilen. Es zeigt nie, was du mir gegeben hast.|Faça uma imagem para compartilhar. Ela nunca mostra o que você me deu.
 About me|Sobre mí|À propos de moi|Über mich|Sobre mim
-Pick my name and colour, or fix the date.|Elige mi nombre y mi color, o corrige la fecha.|Choisis mon nom et ma couleur, ou corrige la date.|Wähle meinen Namen und meine Farbe oder korrigiere das Datum.|Escolha o meu nome e a minha cor, ou corrija a data.
+Pick my name and color, or fix the date.|Elige mi nombre y mi color, o corrige la fecha.|Choisis mon nom et ma couleur, ou corrige la date.|Wähle meinen Namen und meine Farbe oder korrigiere das Datum.|Escolha o meu nome e a minha cor, ou corrija a data.
 Widgets|Widgets|Widgets|Widgets|Widgets
 Keep me on your home screen, or switch me off.|Tenme en tu pantalla de inicio o apágame.|Garde-moi sur ton écran d'accueil, ou désactive-moi.|Behalte mich auf dem Home-Bildschirm oder schalte mich aus.|Me deixe na sua Tela de Início ou me desligue.
 Real people|Personas de verdad|De vraies personnes|Echte Menschen|Pessoas de verdade

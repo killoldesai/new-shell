@@ -42,7 +42,7 @@
 "We talked or texted" = "We talked or texted";
 "Start a new day one. The days you have still count for shells." = "Start a new day one. The days you have still count for shells.";
 "Today stays day one." = "Today stays day one.";
-"Still my favourite human. Same shell, new day." = "Still my favourite human. Same shell, new day.";
+"Still my favorite human. Same shell, new day." = "Still my favorite human. Same shell, new day.";
 "It was necessary" = "It was necessary";
 "Children, work, money or legal. Your days stay the same." = "Children, work, money or legal. Your days stay the same.";
 "That one doesn't count. You're doing fine." = "That one doesn't count. You're doing fine.";
@@ -58,7 +58,7 @@
 "Ready to unlock" = "Ready to unlock";
 "Settings" = "Settings";
 "Crab's name" = "Crab's name";
-"Crab's colour" = "Crab's colour";
+"Crab's color" = "Crab's color";
 "Last contact" = "Last contact";
 "Evening reminder" = "Evening reminder";
 "Only says \"Your crab is awake.\"" = "Only says \"Your crab is awake.\"";
@@ -78,7 +78,7 @@
 "Not now" = "Not now";
 "Turn on notifications for New Shell to get the evening reminder." = "Turn on notifications for New Shell to get the evening reminder.";
 "%@ in %@" = "%@ in %@";
-"This colour comes with the last five shells, in one payment." = "This colour comes with the last five shells, in one payment.";
+"This color comes with the last five shells, in one payment." = "This color comes with the last five shells, in one payment.";
 "See the offer" = "See the offer";
 "Locked" = "Locked";
 "What you type" = "What you type";
@@ -129,7 +129,7 @@
 "No earlier purchase found on this Apple account." = "No earlier purchase found on this Apple account.";
 "More shells" = "More shells";
 "Five more homes for %@" = "Five more homes for %@";
-"Plus four more crab colours. Your days keep counting either way." = "Plus four more crab colours. Your days keep counting either way.";
+"Plus four more crab colors. Your days keep counting either way." = "Plus four more crab colors. Your days keep counting either way.";
 "Unlock for %@" = "Unlock for %@";
 "Try again" = "Try again";
 "Pay once. No subscription. Feeding, Hold on and your day count are always free." = "Pay once. No subscription. Feeding, Hold on and your day count are always free.";
@@ -169,7 +169,7 @@
 "Feed me" = "Feed me";
 "Want to text your ex? Give it to me instead." = "Want to text your ex? Give it to me instead.";
 "When it gets hard, I hide for 90 seconds. Breathe with me." = "When it gets hard, I hide for 90 seconds. Breathe with me.";
-"Change my name, my colour and your widgets here." = "Change my name, my colour and your widgets here.";
+"Change my name, my color and your widgets here." = "Change my name, my color and your widgets here.";
 "My home" = "My home";
 "This is where I live now." = "This is where I live now.";
 "What comes next" = "What comes next";
@@ -177,7 +177,7 @@
 "Show me off" = "Show me off";
 "Make a picture to share. It never shows what you fed me." = "Make a picture to share. It never shows what you fed me.";
 "About me" = "About me";
-"Pick my name and colour, or fix the date." = "Pick my name and colour, or fix the date.";
+"Pick my name and color, or fix the date." = "Pick my name and color, or fix the date.";
 "Widgets" = "Widgets";
 "Keep me on your home screen, or switch me off." = "Keep me on your home screen, or switch me off.";
 "Real people" = "Real people";

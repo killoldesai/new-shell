@@ -159,7 +159,7 @@ struct DaysSheet: View {
         choice(tr("We talked or texted"), n > 0
                ? tr("Start a new day one. The days you have still count for shells.") : tr("Today stays day one.")) {
             store.state = Rules.recordContact(store.state, today: store.today)
-            game.say(tr("Still my favourite human. Same shell, new day."))
+            game.say(tr("Still my favorite human. Same shell, new day."))
             dismiss()
         }
         choice(tr("It was necessary"), tr("Children, work, money or legal. Your days stay the same.")) {
@@ -338,7 +338,7 @@ struct SettingsPage: View {
                     line
                     Button { colours = true } label: {
                         HStack(spacing: 10) {
-                            Text("Crab's colour")
+                            Text("Crab's color")
                             Spacer()
                             Text(store.colour.name).foregroundStyle(Color.mist)
                             Circle().fill(Color(hex: store.colour.hex)).frame(width: 22, height: 22).accessibilityHidden(true)
@@ -488,7 +488,7 @@ struct ColourPage: View {
     private var locked: Bool { !shown.free && !store.unlocked }
 
     var body: some View {
-        PageFrame(title: tr("Crab's colour"), pushed: pushed) {
+        PageFrame(title: tr("Crab's color"), pushed: pushed) {
             VStack(alignment: .leading, spacing: 16) {
                 HomeWindow(shell: store.homeShell, colour: shown, top: 466, lines: 456, label: tr("\(store.state.crabName) in \(shown.name)"))
                 Text(shown.name).font(.display(24, .title2))
@@ -496,7 +496,7 @@ struct ColourPage: View {
                     ForEach(CrabColour.allCases) { swatch($0) }
                 }
                 if locked {
-                    Text("This colour comes with the last five shells, in one payment.").foregroundStyle(Color.mist)
+                    Text("This color comes with the last five shells, in one payment.").foregroundStyle(Color.mist)
                     Button("See the offer") { unlocking = true }.buttonStyle(MainButton())
                 }
             }
