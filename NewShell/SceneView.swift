@@ -241,12 +241,12 @@ struct CrabView: View {
             .init(color: Color(hex: 0xC4642C).opacity(0), location: 1),
         ])
         .at(70, 34, 152, 166)
-        .opacity(seg(t, 0.3, 1) * lerp(0.35, 0.95, u) + flicker)
+        .opacity(seg(t, 0.3, 1) * (lerp(0.05, 0.3, u) + flicker))
         layer("whole")
             .shadow(color: Color(hex: 0x280E04).opacity(0.7 * u), radius: 5, x: 0, y: 5 * u)
             .scaleEffect(lerp(1, 0.58, u), anchor: pivot)
             .rotationEffect(.degrees(calm ? 0 : h.wiggle), anchor: pivot)
-            .offset(x: 14 * u, y: -2 * u)
+            .offset(x: 14 * u, y: 8 * u)
     }
 }
 
