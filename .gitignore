@@ -1,0 +1,6 @@
+NewShell.xcodeproj/
+NewShell/Info.plist
+build/
+shots/
+.DS_Store
+xcuserdata/

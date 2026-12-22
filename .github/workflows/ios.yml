@@ -1,0 +1,38 @@
+name: iPhone app
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: ios, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the Xcode project
+        run: |
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Choose a simulator
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=[(r,x) for r,l in json.load(sys.stdin)["devices"].items() if "iOS" in r for x in l if x["name"].startswith("iPhone")]
+          d.sort(key=lambda p:([int(n) for n in p[0].split("iOS-")[1].split("-")], "Pro" in p[1]["name"]))
+          print(d[-1][1]["udid"])')
+          echo "SIM=$id" >> "$GITHUB_ENV"
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test -project NewShell.xcodeproj -scheme NewShell -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|warning: .*NewShell|Test Case|TEST|BUILD" || { tail -40 build.log; exit 1; }
+      - name: Take pictures
+        run: bash ci/shots.sh "$SIM" build/Build/Products/Debug-iphonesimulator/NewShell.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: |
+            shots
+            build.log
+          if-no-files-found: ignore
