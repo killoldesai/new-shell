@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum SheetKind: String, Identifiable { case days, contact; var id: String { rawValue } }
-enum PageKind: String, Identifiable { case shells, settings, arrive, share, unlock; var id: String { rawValue } }
+enum PageKind: String, Identifiable { case shells, settings, arrive, share, unlock, privacy, colour, widgets; var id: String { rawValue } }
 
 /// The one main screen. The crab stays, and the controls change around it.
 struct StageView: View {
@@ -19,7 +19,7 @@ struct StageView: View {
                 let t = game.time(time.date)
                 ZStack {
                     SceneView(game: game, fit: fit, t: t, clock: game.clock(time.date)) { sheet = .days }
-                    LinearGradient(colors: [.clear, Color(hex: 0x0C0E1E).opacity(0.72)], startPoint: .top, endPoint: .bottom)
+                    LinearGradient(colors: [.clear, Color(hex: 0x180C2C).opacity(0.78)], startPoint: .top, endPoint: .bottom)
                         .frame(height: 210 * fit.s)
                         .frame(maxHeight: .infinity, alignment: .bottom)
                         .allowsHitTesting(false)
@@ -29,7 +29,7 @@ struct StageView: View {
                             .allowsHitTesting(game.mode == .home)
                             .accessibilityHidden(game.mode != .home)
                     }
-                    if game.mode == .hold { HoldControls(game: game, done: t >= T.hold).opacity(seg(t, 0.3, 0.55)) }
+                    if game.mode == .hold { HoldControls(game: game, fit: fit, done: t >= T.hold).opacity(seg(t, 0.3, 0.55)) }
                     if showsPicker(t) { PickerView(game: game, fit: fit, t: t) }
                     NoteView(game: game, fit: fit, t: t)
                 }
@@ -38,9 +38,10 @@ struct StageView: View {
         }
         .ignoresSafeArea()
         .overlay { if game.mode == .welcome { WelcomeView(game: game).transition(.identity) } }
+        .tour(.home, store: game.store, ready: game.mode == .home && !game.tender && page == nil && sheet == nil && pageAfterSheet == nil)
         .overlay {
             // Hides typed words in the app switcher.
-            if phase != .active && game.mode == .write { Color.night.ignoresSafeArea() }
+            if phase != .active && (game.mode == .write || !game.text.isEmpty) { Color.night.ignoresSafeArea() }
         }
         .background(Color.night.ignoresSafeArea())
         .statusBarHidden(false)
@@ -55,9 +56,20 @@ struct StageView: View {
             case .arrive: ArrivePage(store: game.store)
             case .share: SharePage(store: game.store)
             case .unlock: UnlockPage(store: game.store, shop: game.shop)
+            case .privacy: PrivacyPage()
+            case .colour: ColourPage(store: game.store, shop: game.shop)
+            case .widgets: WidgetsPage(store: game.store)
             }
         }
         .task { game.shop.start() }
+        .onOpenURL { url in
+            guard url.host() == "hold", game.store.saved != nil else { return }
+            if page == .arrive { game.store.state.seenShell -= 1 } // shown again later
+            sheet = nil
+            pageAfterSheet = nil
+            page = nil
+            game.holdNow()
+        }
         .onAppear { game.calm = calm; openDemoPage(); checkArrival() }
         .onChange(of: calm) { game.calm = calm }
         .onChange(of: phase) {
@@ -65,6 +77,7 @@ struct StageView: View {
             if phase == .background { game.leftApp() }
         }
         .onChange(of: game.mode) { checkArrival() }
+        .onChange(of: page) { if page != nil { game.tender = false } }
         .onChange(of: game.store.today) { checkArrival() }
         .onChange(of: game.store.unlocked) { checkArrival() }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in
@@ -110,10 +123,10 @@ struct StageView: View {
         default: 0
         }
         return Text(spoken(t))
-            .font(.display(27)).foregroundStyle(Color.cream)
+            .font(.display(27 * fit.ui)).foregroundStyle(Color.cream)
             .multilineTextAlignment(.center)
             .minimumScaleFactor(0.7)
-            .frame(maxWidth: 300)
+            .frame(maxWidth: 300 * fit.ui)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
             .padding(.bottom, up * fit.s)
             .opacity(opacity)
@@ -124,37 +137,46 @@ struct StageView: View {
 
     private func spoken(_ t: Double) -> String {
         guard game.mode == .hold else { return game.line }
-        if t >= T.hold { return "Still want to send it?" }
-        if t < 7 { return "Don't text until I'm out." }
-        return (t - 7).truncatingRemainder(dividingBy: 10) < 4 ? "Breathe in" : "Breathe out"
+        if t >= T.hold { return tr("Still want to send it?") }
+        if t < 7 { return tr("Don't text until I'm out.") }
+        return (t - 7).truncatingRemainder(dividingBy: 10) < 4 ? tr("Breathe in") : tr("Breathe out")
     }
 }
 
 // MARK: Buttons
 
 struct MainButton: ButtonStyle {
+    /// Bigger on iPad.
+    var ui: CGFloat = 1
+    @ScaledMetric(relativeTo: .headline) private var letters: CGFloat = 17
     @Environment(\.isEnabled) private var enabled
+    @Environment(\.dynamicTypeSize) private var size
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+            .font(.system(size: letters * ui, weight: .semibold)).lineLimit(size.isAccessibilitySize ? 3 : 1).minimumScaleFactor(0.7).multilineTextAlignment(.center)
             .foregroundStyle(Color.ink)
-            .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, minHeight: 58)
-            .background(enabled ? Color.cream : Color(hex: 0x8F8A86), in: .rect(cornerRadius: 18))
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 58 * ui)
+            .background {
+                RoundedRectangle(cornerRadius: 20).fill(enabled ? Color.lamp : Color(hex: 0x8F8594))
+            }
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(duration: 0.2), value: configuration.isPressed)
     }
 }
 
 struct GhostButton: ButtonStyle {
+    var ui: CGFloat = 1
+    @ScaledMetric(relativeTo: .headline) private var letters: CGFloat = 17
+    @Environment(\.dynamicTypeSize) private var size
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+            .font(.system(size: letters * ui, weight: .semibold)).lineLimit(size.isAccessibilitySize ? 3 : 1).minimumScaleFactor(0.7).multilineTextAlignment(.center)
             .foregroundStyle(Color.cream)
-            .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, minHeight: 58)
-            .background(Color(hex: 0x141224).opacity(0.62), in: .rect(cornerRadius: 18))
-            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.cream.opacity(0.75), lineWidth: 2))
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .frame(maxWidth: .infinity, minHeight: 58 * ui)
+            .background(Color.dusk.opacity(0.66), in: .rect(cornerRadius: 20))
+            .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(Color.cream.opacity(0.75), lineWidth: 2))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(duration: 0.2), value: configuration.isPressed)
     }
@@ -176,38 +198,37 @@ struct HomeControls: View {
     let game: Game
     let fit: Fit
     @Binding var page: PageKind?
-
-    private var next: String {
-        let store = game.store
-        if store.progress.shell > store.homeShell { return "The \(store.currentShell.name) is ready" }
-        guard let n = store.nextShell else { return "You reached the pearl palace" }
-        return "\(plural(n.days - store.progress.totalDays, "more day")) to the \(n.name)"
-    }
+    @ScaledMetric(relativeTo: .footnote) private var letters: CGFloat = 13
 
     var body: some View {
         ZStack {
-            HStack(alignment: .top, spacing: 4) {
+            HStack(alignment: .top, spacing: fit.lineGap) {
                 Button { page = .settings } label: {
-                    Image(systemName: "line.3.horizontal").font(.system(size: 21, weight: .semibold))
+                    Image(systemName: "gearshape").font(.system(size: 21, weight: .semibold))
                         .foregroundStyle(Color.cream).frame(width: 44, height: 44).contentShape(.rect)
                 }
-                .buttonStyle(.plain).accessibilityLabel("Settings")
+                .buttonStyle(.plain).accessibilityLabel("Settings").spot(.menu)
                 Button { page = .shells } label: {
-                    Text(next).font(.subheadline).foregroundStyle(Color.cream.opacity(0.85))
-                        .multilineTextAlignment(.leading).lineLimit(3).minimumScaleFactor(0.8)
-                        .frame(width: 158 * min(1, fit.s), alignment: .leading)
-                        .frame(minHeight: 44).contentShape(.rect)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(game.store.status.nextLine).font(.system(size: letters * fit.buttons, weight: .medium)).foregroundStyle(Color.cream)
+                            .multilineTextAlignment(.leading).lineLimit(3).minimumScaleFactor(0.8)
+                        Bar(value: game.store.status.toNext, height: 4)
+                    }
+                    .padding(.horizontal, 12).padding(.vertical, 8)
+                    .frame(width: fit.lineWidth, alignment: .leading)
+                    .background(Color.dusk.opacity(0.5), in: .rect(cornerRadius: 16))
+                    .frame(minHeight: 44).contentShape(.rect)
                 }
-                .buttonStyle(.plain).accessibilityHint("Shows all shells")
+                .buttonStyle(.plain).accessibilityHint("Shows all shells").spot(.next)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .padding(.leading, 12).padding(.top, max(24, 62 * fit.s + min(0, fit.oy)))
 
             HStack(spacing: 12) {
-                Button("Feed \(game.store.state.crabName)") { game.openPicker() }.buttonStyle(MainButton())
-                Button("Hold on") { game.startHold() }.buttonStyle(GhostButton()).frame(width: 112)
+                Button("Feed \(game.store.state.crabName)") { game.openPicker() }.buttonStyle(MainButton(ui: fit.buttons)).spot(.feed)
+                Button("Hold on") { game.startHold() }.buttonStyle(GhostButton(ui: fit.buttons)).frame(width: 112 * fit.buttons).spot(.hold)
             }
-            .padding(.horizontal, 20).padding(.bottom, 34)
+            .frame(maxWidth: 560 * fit.buttons).padding(.horizontal, 20).padding(.bottom, 34)
             .frame(maxHeight: .infinity, alignment: .bottom)
         }
     }
@@ -215,17 +236,18 @@ struct HomeControls: View {
 
 struct HoldControls: View {
     let game: Game
+    let fit: Fit
     let done: Bool
     var body: some View {
         HStack(spacing: 12) {
             if done {
-                Button("Feed it instead") { game.openPicker() }.buttonStyle(GhostButton())
-                Button("No, I'm good") { game.endHold() }.buttonStyle(MainButton())
+                Button("Feed it instead") { game.openPicker() }.buttonStyle(GhostButton(ui: fit.buttons))
+                Button("No, I'm good") { game.endHold() }.buttonStyle(MainButton(ui: fit.buttons))
             } else {
-                Button("Stop") { game.endHold() }.buttonStyle(GhostButton())
+                Button("Stop") { game.endHold() }.buttonStyle(GhostButton(ui: fit.buttons))
             }
         }
-        .padding(.horizontal, 20).padding(.bottom, 34)
+        .frame(maxWidth: 560 * fit.buttons).padding(.horizontal, 20).padding(.bottom, 34)
         .frame(maxHeight: .infinity, alignment: .bottom)
     }
 }
@@ -243,14 +265,14 @@ struct PickerView: View {
         let slide = open ? 1 - easeInOut(seg(t, 0.05, 0.45)) : easeInOut(seg(t, 0, 0.3))
         let fade = open ? seg(t, 0.25, 0.45) : 1 - seg(t, 0, 0.2)
         ZStack {
-            UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.cloth)
-                .frame(height: 320 * fit.s)
+            UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.dusk)
+                .frame(height: 320 * fit.s).opacity(game.calm ? fade : 1)
                 .frame(maxHeight: .infinity, alignment: .bottom)
-                .offset(y: slide * 330 * fit.s)
+                .offset(y: game.calm ? 0 : slide * 330 * fit.s)
             VStack(spacing: 0) {
                 CloseButton { game.go(.home) }.frame(maxWidth: .infinity, alignment: .leading).padding(.leading, 12)
-                Text("What are we feeding it?").font(.display(27)).foregroundStyle(Color.cream)
-                    .multilineTextAlignment(.center).frame(maxWidth: 240)
+                Text("What are we feeding it?").font(.display(27 * fit.ui)).foregroundStyle(Color.cream)
+                    .multilineTextAlignment(.center).frame(maxWidth: 260 * fit.ui)
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
             }
@@ -265,15 +287,15 @@ struct PickerView: View {
         let h = clamp((stepped(t) - 0.28 - Double(i) * 0.045) / 0.3)
         let spring = game.calm ? (h > 0 ? 1 : 0) : 1 - cos(h * 7) * exp(-h * 4.5)
         let opacity = open ? (h > 0 ? 1 : 0) : (food == game.item ? 0 : 1 - seg(t, 0, 0.22))
-        let shift = open ? (h > 0 ? (1 - spring) * 46 : 46) : seg(t, 0, 0.25) * 30
-        let c = fit.itemCenter(i)
+        let shift: Double = open ? (h > 0 ? (1 - spring) * 46 : 46) : game.calm ? 0 : seg(t, 0, 0.25) * 30
+        let c = fit.itemCenter(i), m = fit.wide ? fit.s : min(1, fit.s) // smaller on a small iPhone, so items never overlap
         return Button { game.choose(food) } label: {
             VStack(spacing: 5) {
-                Image("f_\(food.id)").resizable().frame(width: 82, height: 82).brightness(0.03).stickerEdge(1.5)
-                Text(food.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.cream)
-                    .lineLimit(1).minimumScaleFactor(0.8).frame(height: 20)
+                Image("f_\(food.id)").resizable().frame(width: 82 * m, height: 82 * m).brightness(0.03).stickerEdge(1.5).accessibilityHidden(true)
+                Text(food.name).font(.system(size: 14 * max(1, m), weight: .semibold)).foregroundStyle(Color.cream)
+                    .lineLimit(1).minimumScaleFactor(0.8).frame(height: 20 * max(1, m))
             }
-            .frame(width: 90).contentShape(.rect)
+            .frame(width: 90 * m).contentShape(.rect)
         }
         .buttonStyle(.plain)
         .opacity(opacity)
@@ -305,7 +327,8 @@ struct NoteView: View {
     var body: some View {
         ZStack {
             if let p = place {
-                note.scaleEffect(x: p.sx, y: p.sy).rotationEffect(.degrees(p.rot)).offset(y: p.y)
+                note.scaleEffect(x: p.sx, y: p.sy).rotationEffect(.degrees(game.calm ? -1.2 : p.rot))
+                    .offset(y: game.calm ? 0 : p.y).opacity(game.calm ? 1 + p.y / 290 : 1)
                     .padding(.top, max(26, 66 * fit.s + min(0, fit.oy)))
                     .frame(maxHeight: .infinity, alignment: .top)
                     .allowsHitTesting(game.mode == .write)
@@ -340,7 +363,7 @@ struct NoteView: View {
         .padding(EdgeInsets(top: 18, leading: 20, bottom: 14, trailing: 20))
         .background(TornPaper().fill(Color(hex: 0xF3E4C6)).shadow(color: .black.opacity(0.35), radius: 8, y: 5))
         .environment(\.colorScheme, .light)
-        .frame(maxWidth: 345)
+        .frame(maxWidth: fit.wide ? 440 : 345)
         .padding(.horizontal, 24)
     }
 }

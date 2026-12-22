@@ -1,0 +1,8 @@
+%lld days|%lld day;%lld days|%lld día;%lld días|%lld jour;%lld jours|%lld Tag;%lld Tage|%lld dia;%lld dias
+%lld seconds|%lld second;%lld seconds|%lld segundo;%lld segundos|%lld seconde;%lld secondes|%lld Sekunde;%lld Sekunden|%lld segundo;%lld segundos
+moon %lld days|day;days|día;días|jour;jours|Tag;Tage|dia;dias
+moon %lld seconds|second;seconds|segundo;segundos|seconde;secondes|Sekunde;Sekunden|segundo;segundos
+%lld things|%lld thing;%lld things|%lld cosa;%lld cosas|%lld chose;%lld choses|%lld Sache;%lld Sachen|%lld coisa;%lld coisas
+%lld more days|%lld more day;%lld more days|Falta %lld día;Faltan %lld días|Encore %lld jour;Encore %lld jours|Noch %lld Tag;Noch %lld Tage|Falta %lld dia;Faltam %lld dias
+in %lld days|in %lld day;in %lld days|en %lld día;en %lld días|dans %lld jour;dans %lld jours|in %lld Tag;in %lld Tagen|em %lld dia;em %lld dias
+at %lld days|at %lld day;at %lld days|a %lld día;a los %lld días|à %lld jour;à %lld jours|ab %lld Tag;ab %lld Tagen|com %lld dia;com %lld dias

@@ -26,9 +26,23 @@ struct NewShellApp: App {
         box.removePersistentDomain(forName: "demo")
         let store = Store(defaults: box)
         store.unlocked = args.bool(forKey: "unlocked")
-        if mode != .welcome { store.begin(name: "", lastContact: Rules.adding(-(args.object(forKey: "days") == nil ? 12 : args.integer(forKey: "days")), to: store.today)) }
+        if mode == .welcome {
+            let game = Game(store: store)
+            game.step = args.integer(forKey: "step")
+            return Self.frozen(game, mode)
+        }
+        store.begin(name: "", lastContact: Rules.adding(-(args.object(forKey: "days") == nil ? 12 : args.integer(forKey: "days")), to: store.today))
+        store.state.colour = args.string(forKey: "colour").flatMap(CrabColour.init) ?? .coral
+        // Walkthroughs only where the picture is about one.
+        store.state.seen = Tour.all.map(\.id).filter { $0 != args.string(forKey: "tour") }
+        store.state.homeWidgets = !args.bool(forKey: "widgetsOff")
         let game = Game(store: store)
         game.shop.demoPrice = "$9.99"
+        return frozen(game, mode)
+    }
+
+    private static func frozen(_ game: Game, _ mode: Mode) -> Game {
+        let args = UserDefaults.standard
         if args.object(forKey: "t") != nil { game.demo(mode, at: args.double(forKey: "t"), item: args.string(forKey: "item")) }
         return game
     }

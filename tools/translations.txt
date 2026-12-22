@@ -1,0 +1,210 @@
+Your crab|Tu cangrejo|Ton crabe|Deine Krabbe|Seu caranguejo
+Your crab at home, and your days.|Tu cangrejo en casa y tus días.|Ton crabe chez lui, et tes jours.|Deine Krabbe zu Hause und deine Tage.|Seu caranguejo em casa e os seus dias.
+Open New Shell|Abre New Shell|Ouvre New Shell|New Shell öffnen|Abra o New Shell
+Hold on|Espera|Attends|Warte|Espera
+Got something you shouldn't send?|¿Tienes algo que no deberías enviar?|Un truc à ne pas envoyer ?|Hast du was, das du nicht senden solltest?|Tem algo que não devia mandar?
+Look at you. Not texting.|Mírate. Sin escribirle.|Regarde-toi. Zéro message.|Schau dich an. Keine Nachricht.|Olha só você. Sem mandar nada.
+I'm here if it comes back.|Aquí estoy si vuelven las ganas.|Je suis là si ça revient.|Ich bin da, wenn es wiederkommt.|Tô aqui se a vontade voltar.
+Don't text until I'm out.|No escribas hasta que salga.|N'écris pas avant que je sorte.|Schreib nicht, bis ich draußen bin.|Não escreva até eu sair.
+Still want to send it?|¿Todavía quieres enviarlo?|Tu veux encore l'envoyer ?|Willst du es immer noch senden?|Ainda quer mandar?
+Hi. I'm %@. I eat bad ideas.|Hola. Soy %@. Me como las malas ideas.|Salut. Moi, c'est %@. Je mange les mauvaises idées.|Hi. Ich bin %@. Ich esse schlechte Ideen.|Oi. Eu sou %@. Eu como más ideias.
+Delivered to nobody.|Entregado a nadie.|Livré à personne.|An niemanden zugestellt.|Entregue a ninguém.
+Tasty. Bit salty.|Rico. Un poco salado.|Bon. Un peu salé.|Lecker. Etwas salzig.|Gostoso. Meio salgado.
+I ate it. You're safe.|Me lo comí. Ya pasó.|Je l'ai mangé. C'est fini.|Aufgegessen. Alles gut.|Comi. Já passou.
+The text|El mensaje|Le message|Die Nachricht|A mensagem
+Old photo|Foto vieja|Vieille photo|Altes Foto|Foto antiga
+You looked better anyway.|Tú salías mejor.|C'est toi le mieux dessus.|Du sahst eh besser aus.|Você saiu melhor mesmo.
+Love letter|Carta de amor|Lettre d'amour|Liebesbrief|Carta de amor
+Too much sugar.|Demasiada azúcar.|Trop de sucre.|Zu viel Zucker.|Açúcar demais.
+Their hoodie|Su sudadera|Son sweat|Der Hoodie|O moletom
+Needs a wash.|Le falta un lavado.|À laver d'urgence.|Muss mal gewaschen werden.|Precisa lavar.
+Phone|Teléfono|Téléphone|Handy|Celular
+Line's busy. Forever.|Línea ocupada. Para siempre.|Ligne occupée. Pour toujours.|Besetzt. Für immer.|Linha ocupada. Para sempre.
+Mixtape|Casete|Cassette|Mixtape|Fita cassete
+Skipped that one.|Esa me la salté.|Celle-là, je l'ai zappée.|Den hab ich übersprungen.|Essa eu pulei.
+Dried rose|Rosa seca|Rose séchée|Trockene Rose|Rosa seca
+Crunchy. Bit dead.|Crujiente. Algo muerta.|Croquant. Un peu mort.|Knusprig. Etwas tot.|Crocante. Meio morta.
+Teddy bear|Osito|Nounours|Teddybär|Ursinho
+Sorry, little guy.|Perdón, pequeño.|Désolé, petit.|Sorry, Kleiner.|Foi mal, pequeno.
+Name your crab|Ponle nombre a tu cangrejo|Donne un nom à ton crabe|Gib deiner Krabbe einen Namen|Dê um nome ao caranguejo
+Pip|Pip|Pip|Pip|Pip
+Move in|Mudarnos|Emménager|Einziehen|Mudar
+%@ without contact|%@ sin contacto|%@ sans contact|%@ ohne Kontakt|%@ sem contato
+A new day one|Un nuevo primer día|Un nouveau premier jour|Ein neuer erster Tag|Um novo primeiro dia
+%@ has eaten %@ for you.|%@ se ha comido %@ por ti.|%@ a mangé %@ pour toi.|%@ hat %@ für dich gegessen.|%@ já comeu %@ por você.
+%@ has eaten nothing for you yet.|%@ aún no se ha comido nada por ti.|%@ n'a encore rien mangé pour toi.|%@ hat noch nichts für dich gegessen.|%@ ainda não comeu nada por você.
+%@ at %lld|%@: día %lld|%@ : jour %lld|%@: Tag %lld|%@: dia %lld
+Last shell|Última concha|Dernière coquille|Letztes Zuhause|Última concha
+See all shells|Ver todas las conchas|Voir toutes les coquilles|Alle Häuser ansehen|Ver todas as conchas
+I had contact|Tuve contacto|J'ai eu un contact|Ich hatte Kontakt|Tive contato
+It happens.|Pasa.|Ça arrive.|Kommt vor.|Acontece.
+What kind of contact was it?|¿Qué tipo de contacto fue?|Quel genre de contact ?|Was für ein Kontakt war es?|Que tipo de contato foi?
+We talked or texted|Hablamos o nos escribimos|On s'est parlé ou écrit|Wir haben geredet oder geschrieben|A gente falou ou trocou mensagem
+Start a new day one. The days you have still count for shells.|Empieza un nuevo primer día. Los días que llevas siguen contando para las conchas.|Tu repars au premier jour. Tes jours comptent toujours pour les coquilles.|Ein neuer erster Tag. Deine bisherigen Tage zählen weiter für die Häuser.|Comece um novo primeiro dia. Os dias que você já tem continuam valendo para as conchas.
+Today stays day one.|Hoy sigue siendo el primer día.|Aujourd'hui reste le premier jour.|Heute bleibt der erste Tag.|Hoje continua sendo o primeiro dia.
+Still my favourite human. Same shell, new day.|Sigues siendo mi humano favorito. Misma concha, nuevo día.|Toujours mon humain préféré. Même coquille, nouveau jour.|Immer noch mein Lieblingsmensch. Gleiches Haus, neuer Tag.|Continua sendo meu humano favorito. Mesma concha, novo dia.
+It was necessary|Era necesario|C'était nécessaire|Es war nötig|Foi necessário
+Children, work, money or legal. Your days stay the same.|Hijos, trabajo, dinero o temas legales. Tus días no cambian.|Enfants, travail, argent ou justice. Tes jours ne changent pas.|Kinder, Arbeit, Geld oder Rechtliches. Deine Tage bleiben gleich.|Filhos, trabalho, dinheiro ou justiça. Seus dias não mudam.
+That one doesn't count. You're doing fine.|Eso no cuenta. Vas bien.|Ça ne compte pas. Tu t'en sors bien.|Das zählt nicht. Du machst das gut.|Isso não conta. Você está indo bem.
+Not safe with them? Get help|¿No es seguro estar con esa persona? Pide ayuda|En danger avec cette personne ? Trouve de l'aide|Nicht sicher bei dieser Person? Hol dir Hilfe|Não se sente em segurança com essa pessoa? Peça ajuda
+Shells|Conchas|Coquilles|Häuser|Conchas
+%@ in the %@|%@: %@|%@ : %@|%@: %@|%@: %@
+%@ in total. You never lose a shell.|%@ en total. Nunca pierdes una concha.|%@ au total. Tu ne perds jamais une coquille.|%@ insgesamt. Du verlierst nie ein Haus.|%@ no total. Você nunca perde uma concha.
+Share my crab|Compartir mi cangrejo|Partager mon crabe|Meine Krabbe teilen|Compartilhar meu caranguejo
+Unlock the last five shells|Desbloquear las últimas cinco|Débloquer les cinq dernières|Die letzten fünf freischalten|Desbloquear as últimas cinco
+The start|El comienzo|Le début|Der Anfang|O começo
+Home now|Su casa ahora|Sa maison|Jetzt zu Hause|Casa atual
+Lived in|Ya vivió aquí|Déjà habitée|Schon bewohnt|Já morou aqui
+Ready to unlock|Para desbloquear|À débloquer|Zum Freischalten|Para desbloquear
+Settings|Ajustes|Réglages|Einstellungen|Ajustes
+Crab's name|Nombre del cangrejo|Nom du crabe|Name der Krabbe|Nome do caranguejo
+Crab's colour|Color del cangrejo|Couleur du crabe|Farbe der Krabbe|Cor do caranguejo
+Last contact|Último contacto|Dernier contact|Letzter Kontakt|Último contato
+Evening reminder|Aviso de la noche|Rappel du soir|Erinnerung am Abend|Lembrete da noite
+Only says "Your crab is awake."|Solo dice «Tu cangrejo está despierto».|Dit seulement « Ton crabe est réveillé ».|Sagt nur „Deine Krabbe ist wach.“|Só diz "Seu caranguejo está acordado".
+Sounds|Sonidos|Sons|Töne|Sons
+Need real support?|¿Necesitas apoyo de verdad?|Besoin d'une vraie aide ?|Brauchst du echte Hilfe?|Precisa de apoio de verdade?
+Find someone to talk to, free, in your country. In danger now? Call your local emergency number.|Encuentra con quién hablar, gratis, en tu país. ¿Estás en peligro ahora? Llama al número de emergencias local.|Trouve quelqu'un à qui parler, gratuitement, dans ton pays. En danger maintenant ? Appelle le numéro d'urgence local.|Finde kostenlos jemanden zum Reden in deinem Land. Gerade in Gefahr? Ruf den örtlichen Notruf an.|Encontre alguém para conversar, de graça, no seu país. Em perigo agora? Ligue para o número de emergência local.
+Privacy|Privacidad|Confidentialité|Datenschutz|Privacidade
+Restore purchase|Restaurar compra|Restaurer l'achat|Kauf wiederherstellen|Restaurar compra
+All shells are open.|Todas las conchas están abiertas.|Toutes les coquilles sont ouvertes.|Alle Häuser sind offen.|Todas as conchas estão abertas.
+Delete everything|Borrar todo|Tout supprimer|Alles löschen|Apagar tudo
+Delete everything?|¿Borrar todo?|Tout supprimer ?|Alles löschen?|Apagar tudo?
+Keep it|Conservar|Garder|Behalten|Manter
+Your days, shells and %@'s name will be gone. This cannot be undone.|Se borrarán tus días, tus conchas y el nombre de %@. No se puede deshacer.|Tes jours, tes coquilles et le nom de %@ disparaîtront. C'est irréversible.|Deine Tage, deine Häuser und der Name von %@ sind dann weg. Das lässt sich nicht rückgängig machen.|Seus dias, suas conchas e o nome de %@ serão apagados. Não dá para desfazer.
+What you feed %@ is never saved or sent anywhere.|Lo que le das a %@ nunca se guarda ni se envía.|Ce que tu donnes à %@ n'est jamais enregistré ni envoyé.|Was du %@ gibst, wird nie gespeichert oder gesendet.|O que %@ come nunca é salvo nem enviado.
+Notifications are off|Las notificaciones están desactivadas|Les notifications sont désactivées|Mitteilungen sind aus|As notificações estão desativadas
+Open Settings|Abrir Ajustes|Ouvrir Réglages|Einstellungen öffnen|Abrir Ajustes
+Not now|Ahora no|Plus tard|Nicht jetzt|Agora não
+Turn on notifications for New Shell to get the evening reminder.|Activa las notificaciones de New Shell para recibir el aviso de la noche.|Active les notifications de New Shell pour recevoir le rappel du soir.|Schalte Mitteilungen für New Shell ein, um die Erinnerung am Abend zu bekommen.|Ative as notificações do New Shell para receber o lembrete da noite.
+%@ in %@|%@: %@|%@ : %@|%@: %@|%@: %@
+This colour comes with the last five shells, in one payment.|Este color viene con las últimas cinco conchas, en un solo pago.|Cette couleur vient avec les cinq dernières coquilles, en un seul paiement.|Diese Farbe gibt es zusammen mit den letzten fünf Häusern, mit einer Zahlung.|Esta cor vem com as últimas cinco conchas, em um só pagamento.
+See the offer|Ver la oferta|Voir l'offre|Angebot ansehen|Ver a oferta
+Locked|Bloqueado|Verrouillé|Gesperrt|Bloqueado
+What you type|Lo que escribes|Ce que tu écris|Was du schreibst|O que você escreve
+Your words are deleted while the crab eats them, or when you close the note or leave the app. They are never saved, logged or sent.|Tus palabras se borran mientras el cangrejo se las come, o cuando cierras la nota o sales de la app. Nunca se guardan, registran ni envían.|Tes mots sont supprimés pendant que le crabe les mange, ou quand tu fermes la note ou quittes l'app. Ils ne sont jamais enregistrés, consignés ni envoyés.|Deine Worte werden gelöscht, während die Krabbe sie isst, oder wenn du den Zettel schließt oder die App verlässt. Sie werden nie gespeichert, protokolliert oder gesendet.|Suas palavras são apagadas enquanto o caranguejo as come, ou quando você fecha a nota ou sai do app. Elas nunca são salvas, registradas nem enviadas.
+What is saved|Lo que se guarda|Ce qui est enregistré|Was gespeichert wird|O que fica salvo
+Your crab's name, your last contact date, your day count, how many things it has eaten, the last shell it moved into and your settings, such as the tips you have seen and your last tap on a widget. The app keeps them on this device. If you back up your device, they are part of that backup.|El nombre de tu cangrejo, la fecha del último contacto, tus días, cuántas cosas se ha comido, la última concha a la que se mudó y tus ajustes, como los consejos que ya viste y tu último toque en un widget. La app los guarda en este dispositivo. Si haces una copia de seguridad, forman parte de ella.|Le nom de ton crabe, la date du dernier contact, tes jours, le nombre de choses mangées, sa dernière coquille et tes réglages, comme les conseils déjà vus et ton dernier appui sur un widget. L'app les garde sur cet appareil. Si tu sauvegardes ton appareil, ils font partie de la sauvegarde.|Der Name deiner Krabbe, das Datum des letzten Kontakts, deine Tage, wie viel sie gegessen hat, das letzte Haus, in das sie gezogen ist, und deine Einstellungen, etwa welche Tipps du gesehen hast und wann du zuletzt auf ein Widget getippt hast. Die App behält sie auf diesem Gerät. Wenn du dein Gerät sicherst, sind sie Teil des Backups.|O nome do caranguejo, a data do último contato, seus dias, quantas coisas ele comeu, a última concha para onde se mudou e seus ajustes, como as dicas que você já viu e seu último toque em um widget. O app guarda tudo neste aparelho. Se você faz backup do aparelho, eles fazem parte do backup.
+What is sent to us|Lo que se nos envía|Ce qui nous est envoyé|Was an uns gesendet wird|O que é enviado para nós
+Nothing. There is no account, no ads and no tracking.|Nada. No hay cuenta, ni anuncios, ni rastreo.|Rien. Pas de compte, pas de pub, pas de suivi.|Nichts. Kein Konto, keine Werbung, kein Tracking.|Nada. Não há conta, anúncios nem rastreamento.
+If you buy more shells|Si compras más conchas|Si tu achètes d'autres coquilles|Wenn du mehr Häuser kaufst|Se você comprar mais conchas
+Apple handles the payment. The app only learns whether the shells are unlocked.|Apple gestiona el pago. La app solo sabe si las conchas están desbloqueadas.|Apple gère le paiement. L'app sait seulement si les coquilles sont débloquées.|Apple wickelt die Zahlung ab. Die App erfährt nur, ob die Häuser freigeschaltet sind.|A Apple cuida do pagamento. O app só sabe se as conchas estão desbloqueadas.
+Links and sharing|Enlaces y compartir|Liens et partage|Links und Teilen|Links e compartilhamento
+The support link opens findahelpline.com, which has its own privacy policy. A picture leaves the app only when you share it.|El enlace de apoyo abre findahelpline.com, que tiene su propia política de privacidad. Una imagen solo sale de la app cuando la compartes.|Le lien d'aide ouvre findahelpline.com, qui a sa propre politique de confidentialité. Une image ne quitte l'app que si tu la partages.|Der Hilfe-Link öffnet findahelpline.com mit eigener Datenschutzerklärung. Ein Bild verlässt die App nur, wenn du es teilst.|O link de apoio abre findahelpline.com, que tem a própria política de privacidade. Uma imagem só sai do app quando você a compartilha.
+Deleting|Borrar|Suppression|Löschen|Apagar
+Delete everything in Settings clears all of it from the app. Your purchase stays with your Apple account.|«Borrar todo» en Ajustes lo elimina todo de la app. Tu compra sigue en tu cuenta de Apple.|« Tout supprimer » dans Réglages efface tout de l'app. Ton achat reste sur ton compte Apple.|„Alles löschen“ in den Einstellungen entfernt alles aus der App. Dein Kauf bleibt bei deinem Apple Account.|"Apagar tudo" em Ajustes remove tudo do app. Sua compra continua na sua conta Apple.
+bottle cap|tapa de botella|capsule de bouteille|Kronkorken|tampinha de garrafa
+plain little shell|conchita sencilla|petite coquille simple|schlichte kleine Muschel|conchinha simples
+teacup|taza de té|tasse à thé|Teetasse|xícara de chá
+striped shell|caracola a rayas|coquille rayée|gestreiftes Schneckenhaus|concha listrada
+snow globe|bola de nieve|boule à neige|Schneekugel|globo de neve
+mossy cottage|casita con musgo|chaumière moussue|Mooshäuschen|casinha com musgo
+disco ball|bola de discoteca|boule disco|Discokugel|globo de discoteca
+lighthouse|faro|phare|Leuchtturm|farol
+pearl palace|palacio de perlas|palais de perles|Perlenpalast|palácio de pérolas
+Shows your progress|Muestra tu progreso|Affiche tes progrès|Zeigt deinen Fortschritt|Mostra seu progresso
+My crab ate the text.|Mi cangrejo se comió el mensaje.|Mon crabe a mangé le message.|Meine Krabbe hat die Nachricht gegessen.|Meu caranguejo comeu a mensagem.
+Fed it to my crab instead.|Mejor se lo di a mi cangrejo.|Je l'ai donné à mon crabe.|Lieber der Krabbe gefüttert.|Mandei pro meu caranguejo.
+New Shell|New Shell|New Shell|New Shell|New Shell
+Share|Compartir|Partager|Teilen|Compartilhar
+Picture to share|Imagen para compartir|Image à partager|Bild zum Teilen|Imagem para compartilhar
+Show my days|Mostrar mis días|Afficher mes jours|Meine Tage zeigen|Mostrar meus dias
+Share picture|Compartir imagen|Partager l'image|Bild teilen|Compartilhar imagem
+Never includes what you fed it or anyone's name.|Nunca incluye lo que le diste ni el nombre de nadie.|Ne montre jamais ce que tu lui as donné ni aucun nom.|Zeigt nie, was du gefüttert hast, und keine Namen.|Nunca inclui o que ele comeu nem o nome de ninguém.
+New shell: %@|Nueva concha: %@|Nouvelle coquille : %@|Neues Haus: %@|Concha nova: %@
+%@ in total. %@ packed everything and moved in.|%@ en total. %@ hizo las maletas y se mudó.|%@ au total. %@ a fait ses valises et emménagé.|%@ insgesamt. %@ hat alles gepackt und ist eingezogen.|%@ no total. %@ fez as malas e se mudou.
+Keep going|Seguir|Continuer|Weiter|Continuar
+Coral|Coral|Corail|Koralle|Coral
+Blue|Azul|Bleu|Blau|Azul
+Pink|Rosa|Rose|Rosa|Rosa
+Lilac|Lila|Lilas|Flieder|Lilás
+Mint|Menta|Menthe|Minze|Menta
+Gold|Dorado|Doré|Gold|Dourado
+The %@ is ready|Nueva casa lista: %@|Maison prête : %@|Neues Haus bereit: %@|Casa nova pronta: %@
+You reached the pearl palace|Llegaste al palacio de perlas|Tu as atteint le palais de perles|Du hast den Perlenpalast erreicht|Você chegou ao palácio de pérolas
+%@ to the %@|%@ para: %@|%@ : %@|%@: %@|%@ para: %@
+The App Store can't be reached right now. Please try again.|No se puede conectar con el App Store. Inténtalo de nuevo.|L'App Store est injoignable pour l'instant. Réessaie.|Der App Store ist gerade nicht erreichbar. Bitte versuch es noch einmal.|Não foi possível acessar a App Store agora. Tente de novo.
+Waiting for approval. The shells open as soon as it's approved.|Esperando aprobación. Las conchas se abren en cuanto se apruebe.|En attente d'approbation. Les coquilles s'ouvriront dès l'accord.|Warten auf Genehmigung. Die Häuser öffnen sich, sobald sie da ist.|Aguardando aprovação. As conchas abrem assim que for aprovada.
+The purchase didn't finish. Please try again.|La compra no se completó. Inténtalo de nuevo.|L'achat n'a pas abouti. Réessaie.|Der Kauf wurde nicht abgeschlossen. Bitte versuch es noch einmal.|A compra não foi concluída. Tente de novo.
+No earlier purchase found on this Apple account.|No hay compras anteriores en esta cuenta de Apple.|Aucun achat trouvé sur ce compte Apple.|Kein früherer Kauf mit diesem Apple Account gefunden.|Nenhuma compra anterior nesta conta Apple.
+More shells|Más conchas|Plus de coquilles|Mehr Häuser|Mais conchas
+Five more homes for %@|Cinco casas más para %@|Cinq autres maisons pour %@|Fünf weitere Häuser für %@|Mais cinco casas para %@
+Plus four more crab colours. Your days keep counting either way.|Y cuatro colores más para el cangrejo. Tus días siguen contando igual.|Et quatre couleurs de crabe en plus. Tes jours comptent dans tous les cas.|Dazu vier weitere Krabbenfarben. Deine Tage zählen so oder so weiter.|E mais quatro cores de caranguejo. Seus dias continuam contando de qualquer jeito.
+Unlock for %@|Desbloquear por %@|Débloquer pour %@|Freischalten für %@|Desbloquear por %@
+Try again|Reintentar|Réessayer|Noch einmal|Tentar de novo
+Pay once. No subscription. Feeding, Hold on and your day count are always free.|Pagas una vez. Sin suscripción. Darle de comer, «Espera» y tus días son siempre gratis.|Tu paies une fois. Pas d'abonnement. Nourrir le crabe, « Attends » et tes jours restent gratuits.|Einmal zahlen. Kein Abo. Füttern, „Warte“ und deine Tage sind immer kostenlos.|Pague uma vez. Sem assinatura. Alimentar, "Espera" e seus dias são sempre grátis.
+Ready now|Lista ya|Prête|Jetzt bereit|Pronta
+Breathe in|Inhala|Inspire|Einatmen|Inspire
+Breathe out|Exhala|Expire|Ausatmen|Expire
+Close|Cerrar|Fermer|Schließen|Fechar
+Shows all shells|Muestra todas las conchas|Affiche toutes les coquilles|Zeigt alle Häuser|Mostra todas as conchas
+Feed %@|Dar a %@|Nourrir %@|%@ füttern|Alimentar %@
+Feed it instead|Mejor dáselo|Donne-le-lui|Lieber füttern|Melhor alimentar
+No, I'm good|No, estoy bien|Non, ça va|Nein, alles gut|Não, tô bem
+Stop|Parar|Arrêter|Stopp|Parar
+What are we feeding it?|¿Qué le damos de comer?|On lui donne quoi ?|Was bekommt sie?|O que ele vai comer?
+What do you want to send them?|¿Qué le quieres enviar?|Tu veux lui envoyer quoi ?|Was willst du schicken?|O que você quer mandar?
+Write it here instead|Mejor escríbelo aquí|Écris-le plutôt ici|Schreib es lieber hier|Escreva aqui em vez disso
+Feed it|Dárselo|Donner|Füttern|Alimentar
+Your crab is awake.|Tu cangrejo está despierto.|Ton crabe est réveillé.|Deine Krabbe ist wach.|Seu caranguejo está acordado.
+Want to text your ex?|¿Quieres escribirle a tu ex?|Envie d'écrire à ton ex ?|Willst du dem Ex schreiben?|Quer mandar mensagem pro ex?
+Feed it to me instead. I eat texts, photos and love letters.|Mejor dámelo a mí. Como mensajes, fotos y cartas de amor.|Donne-le-moi plutôt. Je mange les messages, les photos et les lettres d'amour.|Gib es lieber mir. Ich esse Nachrichten, Fotos und Liebesbriefe.|Manda pra mim. Eu como mensagens, fotos e cartas de amor.
+No texts, nicer home.|Sin mensajes, mejor casa.|Pas de texto, plus belle maison.|Kein Text, schöneres Zuhause.|Sem mensagens, casa melhor.
+The longer you go without contact, the better my home gets. You never lose one.|Cuanto más tiempo pasas sin contacto, mejor es mi casa. Nunca pierdes ninguna.|Plus tu tiens sans contact, plus ma maison est belle. Tu n'en perds jamais.|Je länger du ohne Kontakt bleibst, desto schöner wird mein Zuhause. Du verlierst keins.|Quanto mais tempo sem contato, melhor fica a minha casa. Você nunca perde nenhuma.
+Hard moment?|¿Un mal momento?|Un moment difficile ?|Schwerer Moment?|Momento difícil?
+Press Hold on. I hide for 90 seconds, and you breathe with me.|Toca Espera. Me escondo 90 segundos y respiras conmigo.|Appuie sur Attends. Je me cache 90 secondes et tu respires avec moi.|Tippe auf Warte. Ich verstecke mich 90 Sekunden und du atmest mit mir.|Toque em Espera. Eu me escondo por 90 segundos e você respira comigo.
+When did you last have contact?|¿Cuándo fue el último contacto?|À quand remonte le dernier contact ?|Wann hattet ihr zuletzt Kontakt?|Quando foi o último contato?
+This starts your day count. Everything stays on this device.|Así empieza tu cuenta de días. Todo se queda en este dispositivo.|Ton compte de jours part de là. Tout reste sur cet appareil.|Damit beginnt deine Tageszählung. Alles bleibt auf diesem Gerät.|É aqui que a sua contagem começa. Tudo fica neste aparelho.
+What's my name?|¿Cómo me llamo?|Comment je m'appelle ?|Wie heiße ich?|Qual é o meu nome?
+You can change it later.|Puedes cambiarlo después.|Tu pourras le changer plus tard.|Du kannst ihn später ändern.|Você pode mudar depois.
+Next|Siguiente|Suivant|Weiter|Próximo
+Skip|Omitir|Passer|Überspringen|Pular
+Back|Atrás|Retour|Zurück|Voltar
+Got it|Entendido|Compris|Verstanden|Entendi
+%lld of %lld|%lld de %lld|%lld sur %lld|%lld von %lld|%lld de %lld
+Your days|Tus días|Tes jours|Deine Tage|Seus dias
+Days without contact. Tap the moon to see more.|Días sin contacto. Toca la luna para ver más.|Jours sans contact. Touche la lune pour en voir plus.|Tage ohne Kontakt. Tippe auf den Mond, um mehr zu sehen.|Dias sem contato. Toque na lua para ver mais.
+Your next shell|Tu próxima concha|Ta prochaine coquille|Dein nächstes Haus|Sua próxima concha
+Keep going and I move somewhere nicer.|Sigue así y me mudo a un sitio mejor.|Continue et je déménage dans un endroit plus beau.|Mach weiter, dann ziehe ich schöner um.|Continue assim e eu me mudo para um lugar melhor.
+Feed me|Dame de comer|Nourris-moi|Fütter mich|Me alimente
+Want to text your ex? Give it to me instead.|¿Quieres escribirle a tu ex? Mejor dámelo a mí.|Envie d'écrire à ton ex ? Donne-le-moi plutôt.|Willst du dem Ex schreiben? Gib es lieber mir.|Quer mandar mensagem pro ex? Manda pra mim.
+When it gets hard, I hide for 90 seconds. Breathe with me.|Cuando se ponga difícil, me escondo 90 segundos. Respira conmigo.|Quand c'est dur, je me cache 90 secondes. Respire avec moi.|Wenn es schwer wird, verstecke ich mich 90 Sekunden. Atme mit mir.|Quando ficar difícil, eu me escondo por 90 segundos. Respire comigo.
+Change my name, my colour and your widgets here.|Aquí cambias mi nombre, mi color y tus widgets.|Change ici mon nom, ma couleur et tes widgets.|Hier änderst du meinen Namen, meine Farbe und deine Widgets.|Mude aqui o meu nome, a minha cor e os seus widgets.
+My home|Mi casa|Ma maison|Mein Zuhause|Minha casa
+This is where I live now.|Aquí vivo ahora.|C'est là que je vis maintenant.|Hier wohne ich gerade.|É aqui que eu moro agora.
+What comes next|Lo que viene|La suite|Was als Nächstes kommt|O que vem depois
+Each one opens as your days add up.|Cada una se abre a medida que sumas días.|Chacune s'ouvre à mesure que tes jours s'ajoutent.|Jedes öffnet sich, wenn genug Tage zusammenkommen.|Cada uma se abre conforme os dias se somam.
+Show me off|Presúmeme|Montre-moi|Zeig mich herum|Me exiba
+Make a picture to share. It never shows what you fed me.|Haz una imagen para compartir. Nunca muestra lo que me diste.|Crée une image à partager. Elle ne montre jamais ce que tu m'as donné.|Mach ein Bild zum Teilen. Es zeigt nie, was du mir gegeben hast.|Faça uma imagem para compartilhar. Ela nunca mostra o que você me deu.
+About me|Sobre mí|À propos de moi|Über mich|Sobre mim
+Pick my name and colour, or fix the date.|Elige mi nombre y mi color, o corrige la fecha.|Choisis mon nom et ma couleur, ou corrige la date.|Wähle meinen Namen und meine Farbe oder korrigiere das Datum.|Escolha o meu nome e a minha cor, ou corrija a data.
+Widgets|Widgets|Widgets|Widgets|Widgets
+Keep me on your home screen, or switch me off.|Tenme en tu pantalla de inicio o apágame.|Garde-moi sur ton écran d'accueil, ou désactive-moi.|Behalte mich auf dem Home-Bildschirm oder schalte mich aus.|Me deixe na sua Tela de Início ou me desligue.
+Real people|Personas de verdad|De vraies personnes|Echte Menschen|Pessoas de verdade
+Free support in your country, any time.|Apoyo gratis en tu país, cuando lo necesites.|Une aide gratuite dans ton pays, à tout moment.|Kostenlose Hilfe in deinem Land, jederzeit.|Apoio grátis no seu país, quando precisar.
+Tap me|Tócame|Touche-moi|Tipp mich an|Toque em mim
+I wave back. It works on your home screen too.|Te saludo. También funciona en tu pantalla de inicio.|Je te fais coucou. Ça marche aussi sur ton écran d'accueil.|Ich winke zurück. Das geht auch auf dem Home-Bildschirm.|Eu aceno de volta. Funciona na Tela de Início também.
+On or off|Encendido o apagado|Activé ou non|An oder aus|Ligado ou desligado
+Choose where I show up, and if your days show.|Elige dónde aparezco y si se ven tus días.|Choisis où j'apparais, et si tes jours s'affichent.|Wähle, wo ich erscheine und ob deine Tage zu sehen sind.|Escolha onde eu apareço e se os seus dias aparecem.
+Add a widget|Añadir un widget|Ajouter un widget|Widget hinzufügen|Adicionar um widget
+These steps put me on your home screen.|Con estos pasos me pones en tu pantalla de inicio.|Ces étapes me placent sur ton écran d'accueil.|So komme ich auf deinen Home-Bildschirm.|Com estes passos eu vou para a sua Tela de Início.
+Safe to share|Puedes compartirla|Sans risque|Sicher zu teilen|Pode compartilhar
+It never shows what you fed me, or any name.|Nunca muestra lo que me diste ni ningún nombre.|Elle ne montre jamais ce que tu m'as donné, ni aucun nom.|Es zeigt nie, was du mir gegeben hast, und keinen Namen.|Ela nunca mostra o que você me deu nem nenhum nome.
+Show or hide the number.|Muestra u oculta el número.|Affiche ou masque le nombre.|Zeig oder versteck die Zahl.|Mostre ou esconda o número.
+On|Activado|Activé|An|Ligado
+Off|Desactivado|Désactivé|Aus|Desligado
+Show the tips again|Ver los consejos otra vez|Revoir les conseils|Tipps noch einmal zeigen|Ver as dicas de novo
+Small|Pequeño|Petit|Klein|Pequeno
+Wide|Ancho|Large|Breit|Largo
+Large|Grande|Grand|Groß|Grande
+Lock|Bloqueo|Verrouillé|Sperre|Bloqueio
+Home screen widgets|En la pantalla de inicio|Sur l'écran d'accueil|Auf dem Home-Bildschirm|Na Tela de Início
+Lock screen widgets|En la pantalla bloqueada|Sur l'écran verrouillé|Auf dem Sperrbildschirm|Na Tela Bloqueada
+Let the crab move|Dejar que el cangrejo se mueva|Laisser le crabe bouger|Krabbe darf sich bewegen|Deixar o caranguejo se mexer
+Hold your finger on an empty spot of the home screen.|Mantén el dedo en un hueco vacío de la pantalla de inicio.|Garde le doigt sur un espace vide de l'écran d'accueil.|Halte den Finger auf eine freie Stelle des Home-Bildschirms.|Segure o dedo em um espaço vazio da Tela de Início.
+Tap Edit, then Add Widget.|Toca Editar y luego Añadir widget.|Touche Modifier, puis Ajouter un widget.|Tippe auf Bearbeiten, dann auf Widget hinzufügen.|Toque em Editar e depois em Adicionar Widget.
+Search for New Shell and pick a size.|Busca New Shell y elige un tamaño.|Cherche New Shell et choisis une taille.|Such New Shell und wähle eine Größe.|Busque New Shell e escolha um tamanho.
+A widget that is switched off shows only the moon. To take it away, hold your finger on it and tap Remove Widget.|Un widget apagado solo muestra la luna. Para quitarlo, mantén el dedo encima y toca Eliminar widget.|Un widget désactivé ne montre que la lune. Pour l'enlever, garde le doigt dessus et touche Supprimer le widget.|Ein ausgeschaltetes Widget zeigt nur den Mond. Zum Entfernen halte den Finger darauf und tippe auf Widget entfernen.|Um widget desligado mostra só a lua. Para tirá-lo, segure o dedo nele e toque em Remover Widget.
+Resting|Descansando|Au repos|Ruht sich aus|Descansando
+%@ is home|%@ está en casa|%@ est à la maison|%@ ist zu Hause|%@ está em casa
+Tap your crab|Toca tu cangrejo|Touche ton crabe|Tipp deine Krabbe an|Toque no seu caranguejo

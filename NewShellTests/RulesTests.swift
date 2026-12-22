@@ -25,6 +25,16 @@ final class RulesTests: XCTestCase {
     func testLeapDay() { check(at("2028-02-28"), "2028-03-01", [2, 2, 1]) }
     func testUndoMistakenContact() { check(Rules.correctDate(afterContact, to: "2026-12-12"), today, [10, 10, 3]) }
     func testFixDatePartOfTheWay() { check(Rules.correctDate(afterContact, to: "2026-12-18"), today, [4, 10, 3]) }
+    func testTryingAWrongDateLosesNothing() {
+        let wrong = Rules.correctDate(afterContact, to: "2026-12-12")
+        check(Rules.correctDate(wrong, to: today), today, [0, 10, 3])
+        check(Rules.correctDate(Rules.correctDate(afterContact, to: "2026-11-01"), to: "2026-12-18"), today, [4, 10, 3])
+    }
+    func testContactAfterACorrectedDateStartsFresh() {
+        let s = Rules.recordContact(Rules.correctDate(afterContact, to: "2026-12-18"), today: today)
+        check(s, today, [0, 10, 3])
+        check(Rules.correctDate(s, to: "2026-12-20"), today, [2, 10, 3])
+    }
     func testMoveDateForward() { check(Rules.correctDate(at("2026-12-10", 5), to: "2026-12-20"), today, [2, 7, 3]) }
 
     func testDates() {
@@ -35,10 +45,76 @@ final class RulesTests: XCTestCase {
         }
     }
 
+    /// Days saved by an older version must survive an update.
+    func testOlderSaveStillOpens() throws {
+        let old = Data(#"{"crabName":"Bo","lastContactDate":"2026-12-12","bankedDays":4}"#.utf8)
+        let s = try JSONDecoder().decode(CrabState.self, from: old)
+        XCTAssertEqual(s.crabName, "Bo")
+        XCTAssertEqual(s.colour, .coral)
+        XCTAssertTrue(s.sound)
+        check(s, today, [10, 14, 4])
+        let newer = Data(#"{"lastContactDate":"2026-12-12","colour":"rainbow"}"#.utf8)
+        XCTAssertEqual(try JSONDecoder().decode(CrabState.self, from: newer).colour, .coral)
+    }
+
+    func testPaidColourNeedsTheUnlock() {
+        var s = at("2026-12-12")
+        s.colour = .gold
+        XCTAssertEqual(Status(s, unlocked: false, today: today).colour, .coral)
+        XCTAssertEqual(Status(s, unlocked: true, today: today).colour, .gold)
+        s.colour = .blue
+        XCTAssertEqual(Status(s, unlocked: false, today: today).colour, .blue)
+    }
+
+    func testEveryColourHasEveryPicture() {
+        let layers = ["body1", "body2", "body3", "body4", "head1", "head1b", "head3", "head4", "head4b",
+                      "claws1", "claws3", "claw4", "cheekL", "cheekR", "front2", "whole"]
+        for c in CrabColour.allCases {
+            for name in layers + (1...9).map({ "thumb\($0)" }) {
+                XCTAssertNotNil(UIImage(named: c.picture(name)), c.picture(name))
+            }
+        }
+    }
+
+    func testLanguages() throws {
+        let want = ["en": ["1 day", "2 days"], "es": ["1 día", "2 días"], "fr": ["1 jour", "2 jours"],
+                    "de": ["1 Tag", "2 Tage"], "pt-BR": ["1 dia", "2 dias"]]
+        for (code, words) in want {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: code, ofType: "lproj"), code)
+            let bundle = try XCTUnwrap(Bundle(path: path))
+            let locale = Locale(identifier: code)
+            XCTAssertEqual([1, 2].map { String(localized: "\($0) days", bundle: bundle, locale: locale) }, words)
+            if code != "en" {
+                XCTAssertNotEqual(bundle.localizedString(forKey: "Move in", value: nil, table: nil), "Move in", code)
+            }
+        }
+    }
+
+    func testBeachFillsPhonesAndIPads() {
+        for (w, h) in [(375.0, 667.0), (393, 852), (440, 956), (744, 1133), (1032, 1376), (1376, 1032)] {
+            let fit = Fit(CGSize(width: w, height: h))
+            XCTAssertEqual(fit.wide, w > 700)
+            for mode in [Mode.home, .pick, .write, .eat] {
+                let c = Camera.of(mode), side = fit.wide ? 459.0 : 0
+                XCTAssertLessThanOrEqual((c.x + fit.ox - side * c.k) * fit.s, 0.5, "left \(w) \(mode)")
+                XCTAssertGreaterThanOrEqual((c.x + fit.ox + (576 + side) * c.k) * fit.s, w - 0.5, "right \(w) \(mode)")
+            }
+        }
+    }
+
+    func testNextLineIsBesideTheMoon() {
+        for (w, h) in [(375.0, 667.0), (393, 852), (440, 956), (744, 1133), (1032, 1376), (1376, 1032)] {
+            let fit = Fit(CGSize(width: w, height: h)), end = 56 + fit.lineGap + fit.lineWidth
+            XCTAssertLessThanOrEqual(end, fit.moonLeft + 1, "\(w)")
+            XCTAssertLessThan(fit.moonLeft - end, 40, "\(w)")
+        }
+    }
+
     func testSavedStateHasNoText() throws {
-        let data = try JSONEncoder().encode(at(today))
+        let data = try JSONEncoder().encode(Rules.correctDate(at(today), to: "2026-12-20"))
         let keys = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any]).keys.sorted()
-        XCTAssertEqual(keys, ["bankedDays", "crabName", "itemsEaten", "lastContactDate", "reminder", "seenShell", "showDays", "sound"])
+        XCTAssertEqual(keys, ["bankedDays", "colour", "crabName", "firstBank", "firstDate", "homeWidgets", "itemsEaten", "lastContactDate", "lockWidgets",
+                              "reminder", "seen", "seenShell", "showDays", "sound", "widgetDays", "widgetMoves"])
     }
 
     @MainActor func testNewShellMomentComesOnce() throws {

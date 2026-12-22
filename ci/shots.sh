@@ -12,7 +12,7 @@ shot() {
   sleep 3
   xcrun simctl io "$sim" screenshot "shots/$name.png" >/dev/null
 }
-shot 01-welcome -demo welcome -t 2
+for s in 0 1 2 3 4; do shot "01-welcome-$s" -demo welcome -t 2 -step "$s"; done
 shot 02-home -demo home -t 2
 shot 03-pick -demo pick -t 2
 shot 04-write -demo write -t 2
@@ -33,5 +33,60 @@ shot 18-share -demo home -t 2 -page share -days 21 -unlocked YES
 shot 19-share-tall -demo home -t 2 -page share -days 60 -unlocked YES
 for d in 0 3 7 14 21 30 45 60 90; do shot "home-$d" -demo home -t 2 -days "$d" -unlocked YES; done
 shot 20-unlock -demo home -t 2 -page unlock -days 21
+shot 23-privacy -demo home -t 2 -page privacy
+for c in blue pink lilac mint gold; do shot "colour-$c" -demo eat -t 5.7 -item phone -unlocked YES -colour "$c"; done
+shot 24-colour -demo home -t 2 -page colour
+shot 25-widgets -demo home -t 2 -page widgets
+shot 26-widgets-off -demo home -t 2 -page widgets -widgetsOff YES
+shot 27-tour-home -demo home -t 2 -tour home
+for p in shells settings widgets share; do shot "27-tour-$p" -demo home -t 2 -page "$p" -tour "$p"; done
 shot 21-ready -demo home -t 2 -days 21
 shot 22-shells-ready -demo home -t 2 -page shells -days 21
+
+# The same screens on the smallest iPhone, then with very large text.
+xcrun simctl shutdown "$sim"
+sim=$(xcrun simctl create small "iPhone SE (3rd generation)")
+xcrun simctl boot "$sim"
+xcrun simctl bootstatus "$sim" -b
+xcrun simctl install "$sim" "$app"
+some() {
+  shot "$1-welcome" -demo welcome -t 2
+  shot "$1-welcome-date" -demo welcome -t 2 -step 3
+  shot "$1-widgets" -demo home -t 2 -page widgets
+  shot "$1-tour" -demo home -t 2 -tour home
+  shot "$1-home" -demo home -t 2
+  shot "$1-home-tall" -demo home -t 2 -days 60 -unlocked YES
+  shot "$1-pick" -demo pick -t 2
+  shot "$1-write" -demo write -t 2
+  shot "$1-hold" -demo hold -t 10
+  shot "$1-out" -demo hold -t 91
+  shot "$1-days" -demo home -t 2 -sheet days
+  shot "$1-contact" -demo home -t 2 -sheet contact
+  shot "$1-shells" -demo home -t 2 -page shells
+  shot "$1-settings" -demo home -t 2 -page settings
+  shot "$1-privacy" -demo home -t 2 -page privacy
+  shot "$1-arrive" -demo home -t 2 -page arrive -days 60 -unlocked YES
+  shot "$1-share" -demo home -t 2 -page share
+  shot "$1-unlock" -demo home -t 2 -page unlock -days 21
+  shot "$1-colour" -demo home -t 2 -page colour
+}
+some small
+shot small-bite -demo eat -t 2.4 -item photo
+xcrun simctl ui "$sim" content_size accessibility-extra-large
+some big
+
+# iPad, then each language on it.
+xcrun simctl shutdown "$sim"
+pad=$(xcrun simctl list devicetypes | grep -E "iPad (Pro|Air) .*13-inch" | tail -1 | sed -E 's/.*\((com[^)]*)\).*/\1/')
+sim=$(xcrun simctl create pad "$pad")
+xcrun simctl boot "$sim"
+xcrun simctl bootstatus "$sim" -b
+xcrun simctl install "$sim" "$app"
+some pad
+shot pad-bite -demo eat -t 2.4 -item photo
+for l in es fr de pt-BR; do
+  for p in welcome pick; do shot "$l-$p" -demo "$p" -t 2 -AppleLanguages "($l)"; done
+  shot "$l-home" -demo home -t 2 -AppleLanguages "($l)"
+  shot "$l-out" -demo hold -t 91 -AppleLanguages "($l)"
+  for p in shells settings unlock privacy widgets; do shot "$l-$p" -demo home -t 2 -page "$p" -days 21 -AppleLanguages "($l)"; done
+done

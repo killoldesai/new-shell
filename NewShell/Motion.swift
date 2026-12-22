@@ -55,23 +55,23 @@ struct Food: Identifiable, Equatable {
     var front: [Double] = [0, 0, 0, 0]
     var crumbs: [UInt32] = [0xECD4A6, 0xDCBF8C, 0xF3E2BD]
 
-    static let paperLines = ["Delivered to nobody.", "Tasty. Bit salty.", "I ate it. You're safe."]
+    static let paperLines = [tr("Delivered to nobody."), tr("Tasty. Bit salty."), tr("I ate it. You're safe.")]
 
     static let all: [Food] = [
-        Food(id: "text", name: "The text"),
-        Food(id: "photo", name: "Old photo", say: "You looked better anyway.", spin: 200,
+        Food(id: "text", name: tr("The text")),
+        Food(id: "photo", name: tr("Old photo"), say: tr("You looked better anyway."), spin: 200,
              front: [-0.478, -0.193, 0.054, 0.263], crumbs: [0xEFC18E, 0x704F44, 0xD17E5A]),
-        Food(id: "letter", name: "Love letter", say: "Too much sugar.", spin: -190,
+        Food(id: "letter", name: tr("Love letter"), say: tr("Too much sugar."), spin: -190,
              front: [-0.403, -0.165, 0.042, 0.217], crumbs: [0xF4C798, 0xB3835C, 0x8E291D]),
-        Food(id: "hoodie", name: "Their hoodie", say: "Needs a wash.", spin: 40,
+        Food(id: "hoodie", name: tr("Their hoodie"), say: tr("Needs a wash."), spin: 40,
              front: [-0.414, -0.176, 0.031, 0.206], crumbs: [0x233037, 0x4D6574, 0x7D93A1]),
-        Food(id: "phone", name: "Phone", say: "Line's busy. Forever.", spin: -350,
+        Food(id: "phone", name: tr("Phone"), say: tr("Line's busy. Forever."), spin: -350,
              front: [-0.42, -0.17, 0.047, 0.231], crumbs: [0x3D1E25, 0xFFBB7A, 0xAC5B47]),
-        Food(id: "tape", name: "Mixtape", say: "Skipped that one.", spin: 350,
+        Food(id: "tape", name: tr("Mixtape"), say: tr("Skipped that one."), spin: 350,
              front: [-0.436, -0.18, 0.042, 0.229], crumbs: [0xE79219, 0xFBC16F, 0x703D09]),
-        Food(id: "rose", name: "Dried rose", say: "Crunchy. Bit dead.", spin: 150, size: 1.4,
+        Food(id: "rose", name: tr("Dried rose"), say: tr("Crunchy. Bit dead."), spin: 150, size: 1.4,
              front: [-0.417, -0.266, -0.114, 0.118], crumbs: [0xCE5533, 0x571107, 0x90351A]),
-        Food(id: "teddy", name: "Teddy bear", say: "Sorry, little guy.", spin: -25,
+        Food(id: "teddy", name: tr("Teddy bear"), say: tr("Sorry, little guy."), spin: -25,
              front: [-0.406, -0.155, 0.063, 0.247], crumbs: [0xF59032, 0xA24B13, 0x5E2604]),
     ]
 }
@@ -85,8 +85,8 @@ struct Pose: Equatable {
     var paper = 1.0, cheekL = 1.0, cheekR = 1.0, claw = 0.0
 
     /// `t` is time in this mode, `clock` is time since the app opened.
-    static func at(_ mode: Mode, t: Double, clock: Double, happy: Bool, calm: Bool) -> Pose {
-        var p = mode == .eat ? eating(t) : resting(mode, t: t, clock: clock, happy: happy)
+    static func at(_ mode: Mode, t: Double, clock: Double, happy: Bool, calm: Bool, step: Int = 3) -> Pose {
+        var p = mode == .eat ? eating(t) : resting(mode, t: t, clock: clock, happy: happy, calm: calm, step: step)
         if calm {
             p.dx = 0; p.dy = 0; p.rot = 0; p.claw = 0
             p.sx = 1; p.sy = 1; p.cheekL = 1; p.cheekR = 1
@@ -94,9 +94,10 @@ struct Pose: Equatable {
         return p
     }
 
-    private static func resting(_ mode: Mode, t: Double, clock: Double, happy: Bool) -> Pose {
+    private static func resting(_ mode: Mode, t: Double, clock: Double, happy: Bool, calm: Bool, step: Int) -> Pose {
         var c = Pose()
-        if mode == .hold && t < T.hold { c.kind = .hidden; return c }
+        if (mode == .hold && t < T.hold) || (mode == .welcome && step == 2) { c.kind = .hidden; return c }
+        if mode == .welcome && step == 0 { return snack(clock, calm: calm) }
         let q = stepped(clock)
         c.dy = -1.2 * sin(q * 1.9)
         c.rot = 1.6 * sin(q * 0.7)
@@ -108,10 +109,28 @@ struct Pose: Equatable {
             c.dy -= 4 * p
             c.rot -= 5 * p
         }
-        if (happy && mode == .home) || mode == .hold {
+        if (happy && mode == .home) || mode == .hold || (mode == .welcome && (step == 1 || step == 4)) {
             c.kind = .proud
             let w = q.truncatingRemainder(dividingBy: 6)
             if w < 1.3 { c.claw = 9 * sin(w * .pi * 2 * 1.55) }
+        }
+        return c
+    }
+
+    /// The first screen: hugs a note, then eats it, again and again.
+    private static func snack(_ clock: Double, calm: Bool) -> Pose {
+        var c = Pose()
+        c.kind = .hugging
+        let q = stepped(clock).truncatingRemainder(dividingBy: 4.2)
+        if calm { return c }
+        if q < 1.4 { c.shut = q > 0.5 && q < 0.8; return c }
+        c.kind = .biting
+        let n = q < 1.6 ? 0 : min(3, Int((q - 1.6) / 0.6) + 1)
+        c.paper = [1, 0.8, 0.6, 0.42][n]
+        if n > 0 && q < 3.4 {
+            let bump = exp(-(q - 1.6).truncatingRemainder(dividingBy: 0.6) * 7)
+            c.rot = (n % 2 == 1 ? 6 : -6) * bump
+            c.dy = 3 * bump
         }
         return c
     }
@@ -179,15 +198,16 @@ struct Pose: Equatable {
 }
 
 /// Hold on: 0 is fully out, 1 is deep inside. The crab creeps out in nine small moves.
-func hiding(_ time: Double) -> (depth: Double, wiggle: Double) {
+/// When calm, it changes place without gliding.
+func hiding(_ time: Double, calm: Bool = false) -> (depth: Double, wiggle: Double) {
     let q = stepped(time)
-    if q < 1 { return (easeInOut(seg(q, 0.15, 0.9)), 0) }
+    if q < 1 { return (calm ? 1 : easeInOut(seg(q, 0.15, 0.9)), 0) }
     let start = 14.0, step = 8.4, moves = 9.0
     if q < start { return (1, 0) }
     let i = ((q - start) / step).rounded(.down)
     let h = q - start - i * step
     let from = 1 - min(i, moves) / moves, to = 1 - min(i + 1, moves) / moves
-    return (lerp(from, to, easeInOut(clamp(h / 0.7))), h < 0.7 ? sin(h * 18) * 2.4 : 0)
+    return (calm ? to : lerp(from, to, easeInOut(clamp(h / 0.7))), h < 0.7 && !calm ? sin(h * 18) * 2.4 : 0)
 }
 
 /// A crumb that flies off with a bite and lands on the sand.

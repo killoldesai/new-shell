@@ -1,3 +1,4 @@
+import Accessibility
 import AVFoundation
 import Observation
 import UIKit
@@ -13,9 +14,13 @@ final class Game {
     private(set) var settled = false
     private(set) var item: Food?
     var happy = false
-    var line = "Got something you shouldn't send?"
+    var line = tr("Got something you shouldn't send?")
     var text = ""
     var calm = false
+    /// Which of the first five screens is showing.
+    var step = 0
+    /// After a meal or Hold on, the walkthrough waits for a calmer moment.
+    var tender = false
     /// Stops time, for test screenshots.
     @ObservationIgnored var freeze: Double?
 
@@ -39,8 +44,8 @@ final class Game {
     func clock(_ now: Date) -> Double { freeze ?? max(0, now.timeIntervalSince(opened)) }
 
     func camera(_ t: Double) -> Camera {
+        if calm { return mode == .eat && t >= T.back ? .of(.home) : .of(mode) } // cuts, never moves
         guard mode == .eat else { return .mix(from, .of(mode), easeInOut(seg(t, 0, 0.5))) }
-        if calm { return t < T.back ? .of(.eat) : .of(.home) }
         return t < T.back
             ? .mix(from, .of(.eat), easeInOut(seg(t, 0.05, 0.85)))
             : .mix(.of(.eat), .of(.home), easeInOut(seg(t, T.back, T.end)))
@@ -53,13 +58,18 @@ final class Game {
         mode = next
         started = now
         settled = false
+        if next == .hold || next == .eat { tender = true }
+        // Hold on needs no touching, so the phone must not lock itself.
+        UIApplication.shared.isIdleTimerDisabled = next == .hold
         running?.cancel()
         running = Task { [weak self] in
             if next == .eat {
                 await self?.playMeal()
             } else {
                 try? await Task.sleep(for: .seconds(1.6))
-                if !Task.isCancelled { self?.settled = true }
+                guard !Task.isCancelled else { return }
+                self?.settled = true
+                if next == .hold { await self?.finishHold() }
             }
         }
     }
@@ -101,17 +111,46 @@ final class Game {
         go(.hold)
     }
 
+    /// From the widget. An urge comes first, so it closes anything else. Only a running Hold on goes on as it is.
+    func holdNow() {
+        guard mode != .welcome, !(mode == .hold && time(Date()) < T.hold) else { return }
+        text = ""
+        happy = false
+        go(.hold)
+    }
+
     func endHold() {
         let done = time(Date()) >= T.hold
-        line = done ? "Look at you. Not texting." : "I'm here if it comes back."
+        line = done ? tr("Look at you. Not texting.") : tr("I'm here if it comes back.")
         happy = done
         go(.home)
     }
 
+    private func finishHold() async {
+        Self.announce(tr("Don't text until I'm out.") + " " + tr("\(Int(T.hold)) seconds"))
+        guard await wait(until: T.hold, since: started) else { return }
+        UIApplication.shared.isIdleTimerDisabled = false
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        Self.announce(tr("Still want to send it?"))
+    }
+
+    /// Spoken only when VoiceOver is on.
+    private static func announce(_ words: String) { AccessibilityNotification.Announcement(words).post() }
+
     func moveIn(name: String, lastContact: String) {
         store.begin(name: name, lastContact: lastContact)
-        say("Hi. I'm \(store.state.crabName). I eat bad ideas.")
+        say(tr("Hi. I'm \(store.state.crabName). I eat bad ideas."))
         go(.home)
+    }
+
+    /// The home on screen. The first screens show the better ones too.
+    func shell(at clock: Double) -> Int {
+        guard mode == .welcome else { return store.homeShell }
+        switch step {
+        case 1: return calm ? 9 : [3, 5, 7, 9][Int(clock / 1.6) % 4]
+        case 0, 2: return 3
+        default: return 1
+        }
     }
 
     func say(_ words: String) { line = words; happy = false }
@@ -120,6 +159,8 @@ final class Game {
         store.erase()
         text = ""
         happy = false
+        step = 0
+        tender = false
         go(.welcome)
     }
 
@@ -127,6 +168,7 @@ final class Game {
     func leftApp() {
         if mode == .write { closeNote() }
         text = ""
+        if mode == .home { tender = false }
     }
 
     // MARK: Eating
@@ -143,6 +185,7 @@ final class Game {
             if Date().timeIntervalSince(begin) - t < 0.3 { sounds.play(name, on: store.state.sound) }
             if name == "crumple" || name == "pop" { continue }
             if t == T.grab { text = "" }
+            if t == T.burp { Self.announce(line) }
             if t == T.grab || T.bite.contains(t) { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
         }
         guard await wait(until: T.end, since: begin) else { return }

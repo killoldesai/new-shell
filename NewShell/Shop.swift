@@ -13,10 +13,10 @@ final class Shop {
         var text: String {
             switch self {
             case .none: ""
-            case .unreachable: "The App Store can't be reached right now. Please try again."
-            case .waiting: "Waiting for approval. The shells open as soon as it's approved."
-            case .failed: "The purchase didn't finish. Please try again."
-            case .nothingToRestore: "No earlier purchase found on this Apple account."
+            case .unreachable: tr("The App Store can't be reached right now. Please try again.")
+            case .waiting: tr("Waiting for approval. The shells open as soon as it's approved.")
+            case .failed: tr("The purchase didn't finish. Please try again.")
+            case .nothingToRestore: tr("No earlier purchase found on this Apple account.")
             }
         }
     }
@@ -101,19 +101,21 @@ final class Shop {
 struct UnlockPage: View {
     let store: Store
     let shop: Shop
+    var pushed = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var size
 
     private var loading: Bool { shop.price == nil && shop.note == .none }
 
     var body: some View {
-        PageFrame(title: "More shells") {
+        PageFrame(title: tr("More shells"), pushed: pushed) {
             VStack(alignment: .leading, spacing: 0) {
-                HomeWindow(shell: 9, height: 184, top: 551, label: "\(store.state.crabName) in the pearl palace")
+                HomeWindow(shell: 9, colour: store.colour, top: 551, lines: 300, label: tr("\(store.state.crabName) in the \(Rules.shells[8].name)"))
                 Text("Five more homes for \(store.state.crabName)").font(.display(24, .title2)).padding(.top, 16)
-                Text("Your days keep counting either way.").foregroundStyle(Color.mist).padding(.bottom, 10)
+                Text("Plus four more crab colours. Your days keep counting either way.").foregroundStyle(Color.mist).padding(.bottom, 10)
                 ForEach(Store.freeShells..<Rules.shells.count, id: \.self) { i in row(i) }
                 Button { Task { await shop.buy() } } label: {
-                    if shop.busy || loading { ProgressView().tint(Color.ink) } else { Text(shop.price.map { "Unlock for \($0)" } ?? "Try again") }
+                    if shop.busy || loading { ProgressView().tint(Color.ink) } else { Text(shop.price.map { tr("Unlock for \($0)") } ?? tr("Try again")) }
                 }
                 .buttonStyle(MainButton()).disabled(shop.busy || loading).padding(.top, 20)
                 Group {
@@ -135,13 +137,17 @@ struct UnlockPage: View {
     private func row(_ i: Int) -> some View {
         let shell = Rules.shells[i]
         return HStack(spacing: 14) {
-            Image("thumb\(i + 1)").resizable().frame(width: 44, height: 44).clipShape(.rect(cornerRadius: 11))
-            Text(shell.title)
-            Spacer()
-            Text(shell.days <= store.progress.totalDays ? "Ready now" : "at \(shell.days) days").font(.subheadline).foregroundStyle(Color.mist)
+            Image(decorative: store.colour.picture("thumb\(i + 1)")).resizable().frame(width: 44, height: 44).clipShape(Circle())
+            sideBySide(size) {
+                Text(shell.title)
+                if !size.isAccessibilitySize { Spacer() }
+                Text(shell.days <= store.progress.totalDays ? tr("Ready now") : tr("at \(shell.days) days")).font(.subheadline).foregroundStyle(Color.mist)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .padding(.vertical, size.isAccessibilitySize ? 10 : 0)
         .frame(minHeight: 54)
-        .overlay(alignment: .top) { Color(hex: 0x34437A).frame(height: 1) }
+        .overlay(alignment: .top) { Color.line.frame(height: 1) }
         .accessibilityElement(children: .combine)
     }
 }

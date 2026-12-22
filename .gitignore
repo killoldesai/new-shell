@@ -4,3 +4,6 @@ build/
 shots/
 .DS_Store
 xcuserdata/
+NewShellWidget/Info.plist
+*.entitlements
+__pycache__/

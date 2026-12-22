@@ -1,30 +1,28 @@
 import SwiftUI
 
-extension Color {
-    init(hex: UInt32) {
-        self.init(red: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255, blue: Double(hex & 255) / 255)
-    }
-    static let cream = Color(hex: 0xF6E8D0), ink = Color(hex: 0x1C2340), night = Color(hex: 0x0F1A38)
-    static let coral = Color(hex: 0xD26A50), cloth = Color(hex: 0x17244D), panel = Color(hex: 0x22315F)
-    static let mist = Color(hex: 0xC4C9DC), umber = Color(hex: 0x5C5360)
-}
-
-extension Font {
-    static func display(_ size: CGFloat, _ style: TextStyle = .title) -> Font {
-        .custom("Caprasimo-Regular", size: size, relativeTo: style)
-    }
-}
-
-/// The design was drawn on a 393 x 852 phone. This fits it to any iPhone.
+/// The design was drawn on a 393 x 852 phone. This fits it to any iPhone, iPad or window.
 struct Fit: Equatable {
     let size: CGSize
     let s: Double
+    /// iPad and other wide windows: the beach continues at both sides.
+    let wide: Bool
+    /// Extra size for words and items on a wide window.
+    var ui: Double { wide ? max(1, s) : 1 }
+    /// The same for buttons, but not as much.
+    var buttons: Double { min(ui, 1.35) }
+    /// The next-shell line. On a wide window it moves over, so it stays beside the moon.
+    var lineWidth: Double { wide ? 160 * min(s, 1.35) : 160 * min(1, s) }
+    var lineGap: Double { wide ? max(4, moonLeft - 12 - lineWidth - 56) : 4 }
+    /// Left edge of the moon on the home screen.
+    var moonLeft: Double { (Camera.of(.home).x + ox + 326 * Camera.of(.home).k) * s }
     var ox: Double { (size.width / s - 393) / 2 }
     var oy: Double { size.height / s - 852 }
 
     init(_ size: CGSize) {
         self.size = size
-        s = max(min(size.width / 393, size.height / 852), size.width / 461, 0.1)
+        wide = size.width > size.height * 0.6
+        let whole = min(size.width / 393, size.height / 852)
+        s = max(whole, wide ? 0 : size.width / 461, 0.1)
     }
 
     /// A point on the screen, in the scene's own coordinates.
@@ -54,6 +52,27 @@ extension View {
     }
 }
 
+/// One home on the night beach, in scene coordinates.
+struct Beach: View {
+    let shell: Int
+    var wide = false
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            if wide {
+                Image("wingL").resizable().at(-459, 0, 460, 1400)
+                Image("wingR").resizable().at(575, 0, 460, 1400)
+            }
+            // More sky, for a tall and narrow iPad window. The same colours as the top of the picture.
+            LinearGradient(colors: [Color(hex: 0x020F26), Color(hex: 0x131B31), Color(hex: 0x171D32)], startPoint: .leading, endPoint: .trailing)
+                .at(0, -900, 576, 901)
+            Image("home\(shell)").resizable().at(0, 0, 576, 1400)
+        }
+        .frame(width: 576, height: 1400, alignment: .topLeading)
+        .accessibilityHidden(true)
+    }
+}
+
 /// The beach, the moon and the crab.
 struct SceneView: View {
     let game: Game
@@ -66,11 +85,12 @@ struct SceneView: View {
     private var cam: Camera { game.camera(t) }
 
     var body: some View {
-        let pose = Pose.at(mode, t: t, clock: clock, happy: game.happy, calm: game.calm)
+        let pose = Pose.at(mode, t: t, clock: clock, happy: game.happy, calm: game.calm, step: game.step)
         ZStack(alignment: .topLeading) {
-            Image("home\(game.store.homeShell)").resizable().at(0, 0, 576, 1400).accessibilityHidden(true)
+            Beach(shell: game.shell(at: clock), wide: fit.wide)
             moon
-            CrabView(pose: pose, food: mode == .eat ? game.item : nil, eating: mode == .eat, t: t, calm: game.calm)
+            CrabView(pose: pose, colour: game.store.colour, food: mode == .eat ? game.item : nil, eating: mode == .eat,
+                     t: mode == .welcome ? 10 : t, calm: game.calm) // 10 seconds in, it is hidden and glowing
                 .at(106, 664, 260, 252)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(game.store.state.crabName)
@@ -86,16 +106,16 @@ struct SceneView: View {
     private var moon: some View {
         let left = Int(max(0, (T.hold - t).rounded(.up)))
         let n = mode == .hold ? left : game.store.progress.currentDays
-        let word = mode == .hold ? "second" : "day"
         return Button(action: onMoon) {
-            MoonText(n: n, word: word)
+            MoonText(n: n, seconds: mode == .hold)
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
         .allowsHitTesting(mode == .home)
+        .spot(.moon)
         .at(326, 86, 174, 180)
-        .accessibilityLabel(plural(n, word))
-        .accessibilityHint(mode == .home ? "Shows your progress" : "")
+        .accessibilityLabel(mode == .hold ? tr("\(n) seconds") : dayCount(n))
+        .accessibilityHint(mode == .home ? tr("Shows your progress") : "")
         .accessibilityHidden(mode == .eat || mode == .pick || mode == .write || mode == .welcome)
     }
 
@@ -105,7 +125,7 @@ struct SceneView: View {
         let resting = mode == .home && game.happy && game.previous == .eat
         return ForEach(Crumb.all) { c in
             if resting || (mode == .eat && q >= c.start) {
-                let p = c.place(after: resting ? nil : q - c.start)
+                let p = c.place(after: resting || game.calm ? nil : q - c.start)
                 CrumbShape(kind: c.id % 2).fill(Color(hex: colors[c.id % 3]))
                     .frame(width: c.width, height: 8)
                     .rotationEffect(.degrees(p.rot))
@@ -118,7 +138,7 @@ struct SceneView: View {
     /// The item, or the crumpled note, on its way to the crab.
     @ViewBuilder private var flight: some View {
         let q = stepped(t)
-        if q < T.grab {
+        if q < T.grab && !game.calm {
             if let f = game.item, let i = Food.all.firstIndex(of: f) {
                 let u = clamp((q - 0.25) / (T.grab - 0.25))
                 let p0 = fit.scenePoint(fit.itemCenter(i), game.from)
@@ -127,10 +147,10 @@ struct SceneView: View {
                 let x = lerp(p0.x, 250, u), y = lerp(p0.y, 806, u) - 4 * u * (1 - u) * 330 + squash * 40
                 Image("f_\(f.id)").resizable().frame(width: 118, height: 118).brightness(0.04).stickerEdge(1)
                     .scaleEffect(x: k * (1 + squash), y: k * (1 - squash))
-                    .rotationEffect(.degrees(game.calm || u == 0 ? 0 : f.spin * (u - 1)))
+                    .rotationEffect(.degrees(u == 0 ? 0 : f.spin * (u - 1)))
                     .offset(x: x - 59, y: y - 59)
                     .accessibilityHidden(true)
-            } else if t >= T.fly && !game.calm {
+            } else if t >= T.fly {
                 let u = (seg(t, T.fly, T.grab) * 5 + 1e-6).rounded(.down) / 5
                 let c = cam
                 let x0 = (196 - c.x) / c.k, y0 = (196 - fit.oy - c.y) / c.k
@@ -148,13 +168,14 @@ struct SceneView: View {
 /// The clay crab, in layers from back to front.
 struct CrabView: View {
     let pose: Pose
+    let colour: CrabColour
     let food: Food?
     let eating: Bool
     let t: Double
     let calm: Bool
 
     private func layer(_ name: String) -> some View {
-        Image(name).resizable().frame(width: 260, height: 252)
+        Image(colour.picture(name)).resizable().frame(width: 260, height: 252)
     }
 
     var body: some View {
@@ -199,7 +220,7 @@ struct CrabView: View {
             if pose.kind == .hugging { layer("front2") }
             if pose.kind == .biting {
                 let pivot = UnitPoint(x: 134 / 260, y: 92 / 252)
-                layer("paper3").rotationEffect(.degrees((1 - pose.paper) * -18), anchor: pivot)
+                Image("paper3").resizable().frame(width: 260, height: 252).rotationEffect(.degrees((1 - pose.paper) * -18), anchor: pivot)
                     .scaleEffect(pose.paper, anchor: pivot)
             }
         }
@@ -230,7 +251,7 @@ struct CrabView: View {
     }
 
     @ViewBuilder private var hidden: some View {
-        let h = hiding(t)
+        let h = hiding(t, calm: calm)
         let u = h.depth
         let flicker = calm ? 0 : 0.05 * sin(stepped(t) * 2.3)
         let pivot = UnitPoint(x: 150 / 260, y: 130 / 252)

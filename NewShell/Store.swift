@@ -1,24 +1,22 @@
 import Foundation
 import Observation
 import UserNotifications
+import WidgetKit
 
 /// Saves the crab on this phone only.
 @MainActor @Observable
 final class Store {
-    private static let key = "crab", unlockedKey = "unlocked"
-    static let freeShells = 4
+    static let freeShells = Status.freeShells
     @ObservationIgnored private let defaults: UserDefaults
     private(set) var saved: CrabState?
     /// Remembered so the right home shows at once. Apple's answer always wins, see Shop.refresh().
-    var unlocked: Bool { didSet { defaults.set(unlocked, forKey: Self.unlockedKey) } }
+    var unlocked: Bool { didSet { defaults.set(unlocked, forKey: Saved.unlockedKey); refreshWidgets() } }
     var today = Rules.string(Date())
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = Saved.defaults) {
         self.defaults = defaults
-        unlocked = defaults.bool(forKey: Self.unlockedKey)
-        if let data = defaults.data(forKey: Self.key) {
-            saved = try? JSONDecoder().decode(CrabState.self, from: data)
-        }
+        unlocked = defaults.bool(forKey: Saved.unlockedKey)
+        saved = Saved.crab(in: defaults)
     }
 
     /// Reading before setup gives a fresh crab. Writing always saves.
@@ -26,15 +24,20 @@ final class Store {
         get { saved ?? CrabState(lastContactDate: today) }
         set {
             saved = newValue
-            if let data = try? JSONEncoder().encode(newValue) { defaults.set(data, forKey: Self.key) }
+            if let data = try? JSONEncoder().encode(newValue) { defaults.set(data, forKey: Saved.crabKey) }
+            refreshWidgets()
         }
     }
 
-    var progress: Progress { Rules.progress(state, today: today) }
+    private func refreshWidgets() { WidgetCenter.shared.reloadAllTimelines() }
+
+    var status: Status { Status(state, unlocked: unlocked, today: today) }
+    var progress: Progress { status.progress }
     var nextShell: Shell? { progress.shell < Rules.shells.count ? Rules.shells[progress.shell] : nil }
     var currentShell: Shell { Rules.shells[progress.shell - 1] }
-    /// Where the crab lives. It waits in the last free shell until the rest are unlocked.
-    var homeShell: Int { min(progress.shell, unlocked ? Rules.shells.count : Self.freeShells) }
+    var homeShell: Int { status.homeShell }
+    /// A paid colour turns back to coral if the purchase is refunded.
+    var colour: CrabColour { status.colour }
     var home: Shell { Rules.shells[homeShell - 1] }
 
     func refreshToday() { today = Rules.string(Date()) }
@@ -58,7 +61,9 @@ final class Store {
 
     func erase() {
         saved = nil
-        defaults.removeObject(forKey: Self.key)
+        defaults.removeObject(forKey: Saved.crabKey)
+        defaults.removeObject(forKey: Saved.pokedKey)
+        refreshWidgets()
         Reminder.cancel()
     }
 }
@@ -71,7 +76,7 @@ enum Reminder {
         let center = UNUserNotificationCenter.current()
         guard (try? await center.requestAuthorization(options: [.alert, .sound])) == true else { return false }
         let content = UNMutableNotificationContent()
-        content.body = "Your crab is awake."
+        content.body = tr("Your crab is awake.")
         var time = DateComponents()
         time.hour = 21
         time.minute = 30
@@ -80,6 +85,11 @@ enum Reminder {
             try await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
             return true
         } catch { return false }
+    }
+
+    /// True when notifications were turned off later in the iPhone's settings.
+    static func blocked() async -> Bool {
+        await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
     }
 
     static func cancel() {
