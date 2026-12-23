@@ -101,7 +101,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { part: [phone, small, pad, store-iphone, store-ipad] }
+      matrix: { part: [phone, small, pad, languages, store-iphone, store-ipad] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

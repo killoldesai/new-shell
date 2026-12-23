@@ -1,7 +1,7 @@
 #!/bin/bash
 # Opens the app at chosen moments and saves a picture of each one.
 set -euo pipefail
-# Usage: shots.sh phone|small|pad|store-iphone|store-ipad NewShell.app
+# Usage: shots.sh phone|small|pad|languages|store-iphone|store-ipad NewShell.app
 part="$1"; app="$2"; id=app.newshell.crab
 mkdir -p shots
 start() { # a new simulator of the first kind that matches
@@ -15,11 +15,13 @@ start() { # a new simulator of the first kind that matches
 BIG="iPhone 1[67] Pro Max" SMALL="iPhone SE \(3rd generation\)" PAD="iPad Pro .*13-inch"
 shot() {
   local name="$1"; shift
-  local ready="$data/tmp/ready" png="shots/$name.png" try
+  local ready="$data/tmp/ready" png="shots/$name.png" go try
   rm -f "$ready"
-  xcrun simctl launch --terminate-running-process "$sim" "$id" "$@" >/dev/null
-  for try in $(seq 90); do [ -f "$ready" ] && break; sleep 0.5; done
-  [ -f "$ready" ] || echo "$name: never settled"
+  for go in 1 2 3; do # a fresh simulator can open the app late, or not at all
+    xcrun simctl launch --terminate-running-process "$sim" "$id" "$@" >/dev/null || true
+    for try in $(seq 60); do [ -f "$ready" ] && break 2; sleep 0.5; done
+  done
+  [ -f "$ready" ] || { echo "$name: never settled"; blank=1; }
   for try in 1 2 3 4 5 6; do
     sleep 1
     xcrun simctl io "$sim" screenshot "$png" >/dev/null 2>&1
@@ -58,7 +60,7 @@ stores() {
   xcrun simctl status_bar "$sim" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3
   for l in en es fr de pt-BR; do
     shot "store-$1-$l-1" -demo eat -t 2.4 -unlocked YES -AppleLanguages "($l)"
-    shot "store-$1-$l-2" -demo home -t 2 -days 21 -unlocked YES -AppleLanguages "($l)"
+    shot "store-$1-$l-2" -demo home -t 2 -days 14 -unlocked YES -AppleLanguages "($l)"
     shot "store-$1-$l-3" -demo hold -t 10 -unlocked YES -AppleLanguages "($l)"
     case $l in es) w="te extraño";; fr) w="tu me manques";; de) w="du fehlst mir";; pt-BR) w="tô com saudade";; *) w="i miss you";; esac
     shot "store-$1-$l-4" -demo write -t 2 -words "$w" -unlocked YES -AppleLanguages "($l)"
@@ -108,10 +110,13 @@ small) # the smallest iPhone, then very large text
   xcrun simctl ui "$sim" content_size accessibility-extra-large
   some big
   ;;
-pad) # iPad, then each language on it
+pad)
   start "$PAD"
   some pad
   shot pad-bite -demo eat -t 2.4 -item photo
+  ;;
+languages) # each language on iPad
+  start "$PAD"
   for l in es fr de pt-BR; do
     for p in welcome pick; do shot "$l-$p" -demo "$p" -t 2 -AppleLanguages "($l)"; done
     shot "$l-home" -demo home -t 2 -AppleLanguages "($l)"
