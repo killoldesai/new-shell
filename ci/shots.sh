@@ -1,7 +1,7 @@
 #!/bin/bash
 # Opens the app at chosen moments and saves a picture of each one.
 set -euo pipefail
-# Usage: shots.sh phone|small|pad|languages|store-iphone|store-ipad NewShell.app
+# Usage: shots.sh phone|small|pad|languages|store-iphone|store-ipad|duo-outer|duo-inner|duo-wide|store-duo-outer|store-duo-inner NewShell.app
 part="$1"; app="$2"; id=app.newshell.crab
 mkdir -p shots
 start() { # a new simulator of the first kind that matches
@@ -12,7 +12,18 @@ start() { # a new simulator of the first kind that matches
   xcrun simctl install "$sim" "$app"
   data=$(xcrun simctl get_app_container "$sim" "$id" data)
 }
-BIG="iPhone 1[67] Pro Max" SMALL="iPhone SE \(3rd generation\)" PAD="iPad Pro .*13-inch"
+BIG="iPhone 1[67] Pro Max" SMALL="iPhone SE \(3rd generation\)" PAD="iPad Pro .*13-inch" DUO="iPhone Duo"
+screen="" # which display to photograph, only for iPhone Duo
+pose() { # opens, closes or turns iPhone Duo: angle, orientation
+  local try
+  xcrun -sdk iphonesimulator clang -fobjc-arc -arch arm64 -framework Foundation -framework IOKit ci/hinge.m -o hinge
+  xcrun simctl spawn "$sim" "$PWD/hinge" "$1" "$2"
+  sleep 10
+  xcrun simctl io "$sim" enumerate > shots/displays.txt
+  xcrun devicectl device info displays -d "$sim" --json-output shots/displays.json >/dev/null || true
+  screen=$(python3 -c 'import json;print(next(d["displayId"] for d in json.load(open("shots/displays.json"))["result"]["displays"] if d.get("active") and d.get("name","").startswith("LCD")))')
+  echo "display $screen"
+}
 shot() {
   local name="$1"; shift
   local ready="$data/tmp/ready" png="shots/$name.png" go try
@@ -24,7 +35,7 @@ shot() {
   [ -f "$ready" ] || { echo "$name: never settled"; blank=1; }
   for try in 1 2 3 4 5 6; do
     sleep 1
-    xcrun simctl io "$sim" screenshot "$png" >/dev/null 2>&1
+    xcrun simctl io "$sim" screenshot ${screen:+--display=$screen} "$png" >/dev/null 2>&1
     full "$png" && return
   done
   echo "$name: blank picture"; blank=1
@@ -126,6 +137,11 @@ languages) # each language on iPad
   ;;
 store-iphone) start "$BIG"; stores iphone ;;
 store-ipad) start "$PAD"; stores ipad ;;
+duo-outer) start "$DUO"; pose 0 portrait; some duo-outer; shot duo-outer-bite -demo eat -t 2.4 -item photo ;;
+duo-inner) start "$DUO"; pose 180 landscape-left; some duo-inner; shot duo-inner-bite -demo eat -t 2.4 -item photo ;;
+duo-wide) start "$DUO"; pose 180 portrait; some duo-wide; shot duo-wide-bite -demo eat -t 2.4 -item photo ;;
+store-duo-outer) start "$DUO"; pose 0 portrait; stores duo-outer ;;
+store-duo-inner) start "$DUO"; pose 180 landscape-left; stores duo-inner ;;
 *) echo "unknown part $part"; exit 1 ;;
 esac
 [ "$blank" = 0 ]

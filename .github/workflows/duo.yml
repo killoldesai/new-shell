@@ -1,3 +1,4 @@
+# iPhone Duo needs Xcode 27.1 and its own simulator, so it has its own build.
 name: iPhone Duo
 on:
   push: { branches: [duo] }
@@ -5,43 +6,33 @@ on:
 permissions: { contents: read }
 concurrency: { group: duo, cancel-in-progress: true }
 jobs:
-  look:
+  build:
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: What the simulator can do
-        run: |
-          xcodebuild -version
-          xcrun simctl list devicetypes | grep -i duo
-          xcrun simctl list devices available | grep -i -B3 duo
-          xcrun simctl help 2>&1
-          for c in io ui status_bar; do echo "== $c"; xcrun simctl help $c 2>&1; done
-          xcrun --find devicectl; xcrun devicectl help 2>&1 | head -60
-          ls /Applications/Xcode.app/Contents/Applications /Applications/Xcode.app/Contents/Developer/Applications 2>&1
-          ls /Applications/Xcode.app/Contents/Developer/usr/bin | grep -iE "sim|hub|device" || true
       - name: Make the Xcode project
         run: bash ci/project.sh
-      - name: Build
+      - name: Build the app
         run: |
           set -o pipefail
           xcodebuild build -project NewShell.xcodeproj -scheme NewShell -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|warning: .*NewShell|BUILD" || { tail -40 build.log; exit 1; }
           tar -czf app.tgz -C build/Build/Products/Debug-iphonesimulator NewShell.app
       - uses: actions/upload-artifact@v4
         with: { name: app-duo, path: app.tgz, retention-days: 7 }
-      - name: First pictures
-        run: |
-          mkdir -p shots
-          sim=$(xcrun simctl list devices available | grep "iPhone Duo" | head -1 | grep -oE "[0-9A-F-]{36}")
-          xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" -b
-          xcrun simctl io "$sim" enumerate | tee shots/displays.txt
-          xcrun simctl install "$sim" build/Build/Products/Debug-iphonesimulator/NewShell.app
-          xcrun simctl launch "$sim" app.newshell.crab -demo home -t 2
-          sleep 20
-          for d in internal external; do xcrun simctl io "$sim" screenshot --display=$d shots/$d.png || true; done
-          xcrun simctl io "$sim" screenshot shots/default.png || true
-          sips -g pixelWidth -g pixelHeight shots/*.png
-          xcrun simctl ui "$sim" 2>&1 || true
+  pictures:
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { part: [duo-outer, duo-inner, duo-wide] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app-duo }
+      - name: Take pictures
+        run: tar -xzf app.tgz && bash ci/shots.sh ${{ matrix.part }} NewShell.app
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: duo-look, path: shots, if-no-files-found: ignore }
+        with: { name: "pictures-${{ matrix.part }}", path: shots, if-no-files-found: ignore }
