@@ -36,22 +36,25 @@ struct WelcomeView: View {
     private var step: Int { min(game.step, Self.steps.count - 1) }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                if step > 0 {
-                    Button { go(step - 1) } label: {
-                        Image(systemName: "chevron.left").font(.system(size: 20, weight: .semibold)).frame(width: 44, height: 44).contentShape(.rect)
+        GeometryReader { safe in
+            VStack(spacing: 0) {
+                HStack {
+                    if step > 0 {
+                        Button { go(step - 1) } label: {
+                            Image(systemName: "chevron.left").font(.system(size: 20, weight: .semibold)).frame(width: 44, height: 44).contentShape(.rect)
+                        }
+                        .accessibilityLabel("Back")
                     }
-                    .accessibilityLabel("Back")
+                    Spacer()
+                    if step < 3 {
+                        Button { go(3) } label: { Text("Skip").font(.headline).padding(.horizontal, 14).frame(minHeight: 44).contentShape(.rect) }
+                    }
                 }
-                Spacer()
-                if step < 3 {
-                    Button { go(3) } label: { Text("Skip").font(.headline).padding(.horizontal, 14).frame(minHeight: 44).contentShape(.rect) }
-                }
+                .buttonStyle(.plain).padding(.leading, 10 + safe.safeAreaInsets.leading).padding(.trailing, 10 + safe.safeAreaInsets.trailing).shadow(color: .black.opacity(0.4), radius: 3, y: 1)
+                Spacer(minLength: 0)
+                panel
             }
-            .buttonStyle(.plain).padding(.horizontal, 10).shadow(color: .black.opacity(0.4), radius: 3, y: 1)
-            Spacer(minLength: 0)
-            panel
+            .ignoresSafeArea(edges: .horizontal) // the clock at the side of iPhone Duo is above the panel
         }
         .foregroundStyle(Color.cream).tint(Color.coral)
         .environment(\.colorScheme, .dark)
@@ -91,7 +94,6 @@ struct WelcomeView: View {
         .background {
             UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.dusk).ignoresSafeArea(edges: [.bottom, .horizontal])
         }
-        .ignoresSafeArea(edges: .horizontal) // the clock at the side of iPhone Duo is higher up
     }
 
     private func go(_ next: Int) {

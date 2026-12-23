@@ -160,8 +160,8 @@ struct ArrivePage: View {
             .background {
                 UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.dusk).ignoresSafeArea(edges: [.bottom, .horizontal])
             }
-            .ignoresSafeArea(edges: .horizontal) // the clock at the side of iPhone Duo is higher up
         }
+        .ignoresSafeArea(edges: .horizontal) // the clock at the side of iPhone Duo is above the panel
         .dynamicTypeSize(...DynamicTypeSize.accessibility1) // the crab must stay in view
         .fullScreenCover(isPresented: $sharing) { SharePage(store: store) }
     }
