@@ -55,12 +55,13 @@ some() {
 }
 # The six App Store pictures in each language.
 stores() {
-  xcrun simctl status_bar "$sim" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+  xcrun simctl status_bar "$sim" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3
   for l in en es fr de pt-BR; do
     shot "store-$1-$l-1" -demo eat -t 2.4 -unlocked YES -AppleLanguages "($l)"
     shot "store-$1-$l-2" -demo home -t 2 -days 21 -unlocked YES -AppleLanguages "($l)"
     shot "store-$1-$l-3" -demo hold -t 10 -unlocked YES -AppleLanguages "($l)"
-    shot "store-$1-$l-4" -demo write -t 2 -unlocked YES -AppleLanguages "($l)"
+    case $l in es) w="te extraño";; fr) w="tu me manques";; de) w="du fehlst mir";; pt-BR) w="tô com saudade";; *) w="i miss you";; esac
+    shot "store-$1-$l-4" -demo write -t 2 -words "$w" -unlocked YES -AppleLanguages "($l)"
     shot "store-$1-$l-5" -demo home -t 2 -page shells -days 45 -unlocked YES -AppleLanguages "($l)"
     shot "store-$1-$l-6" -demo home -t 2 -page widgets -days 21 -unlocked YES -AppleLanguages "($l)"
   done

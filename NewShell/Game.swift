@@ -209,7 +209,7 @@ final class Game {
         self.mode = mode
         item = Food.all.first { $0.id == id && $0.say != nil }
         if let say = item?.say { line = say }
-        if mode == .write { text = "i miss you" }
+        if mode == .write { text = UserDefaults.standard.string(forKey: "words") ?? "i miss you" }
         from = mode == .eat ? .of(item == nil ? .write : .pick) : .of(mode)
         previous = mode
         freeze = t
