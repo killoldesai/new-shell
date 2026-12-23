@@ -1,0 +1,64 @@
+# Builds the App Store version and, only when asked, sends it to TestFlight.
+# The Apple key lives in the "testflight" environment. Only the upload job can read it, and that job runs nothing but Apple's own tools.
+name: TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      upload: { description: Send the build to TestFlight, type: boolean, default: false }
+  push: { branches: [testflight] } # builds and checks, never uploads
+permissions: { contents: read }
+concurrency: { group: testflight, cancel-in-progress: false }
+jobs:
+  archive:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the Xcode project
+        run: bash ci/project.sh
+      - name: Build the App Store version
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild archive -project NewShell.xcodeproj -scheme NewShell -configuration Release -destination "generic/platform=iOS" -archivePath NewShell.xcarchive CURRENT_PROJECT_VERSION=${{ github.run_number }} CODE_SIGNING_ALLOWED=NO | tee archive.log | grep -E "error:|warning: .*NewShell|ARCHIVE" || { tail -40 archive.log; exit 1; }
+      - name: Check it
+        run: bash ci/archive.sh NewShell.xcarchive ${{ github.run_number }}
+      - name: Pack it
+        run: tar -czf archive.tgz NewShell.xcarchive
+      - uses: actions/upload-artifact@v4
+        with: { name: archive, path: archive.tgz, retention-days: 7 }
+
+  upload:
+    needs: archive
+    if: github.event_name == 'workflow_dispatch' && inputs.upload && github.ref == 'refs/heads/main'
+    runs-on: xcode-27
+    timeout-minutes: 40
+    environment: testflight
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: archive }
+      - name: Sign and send to TestFlight
+        env:
+          KEY: ${{ secrets.ASC_KEY }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          for v in KEY KEY_ID ISSUER; do [ -n "${!v}" ] || { echo "::error::The secret for $v is missing"; exit 1; }; done
+          key="$RUNNER_TEMP/key.p8"; trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$KEY" | tr -d '\r' > "$key"); unset KEY
+          openssl pkey -in "$key" -noout || { echo "::error::ASC_KEY is not the whole .p8 file"; exit 1; }
+          tar -xzf archive.tgz
+          cat > options.plist <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>teamID</key><string>J6FT6W4G7F</string>
+          <key>uploadSymbols</key><true/>
+          <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          P
+          plutil -lint options.plist
+          xcodebuild -exportArchive -archivePath NewShell.xcarchive -exportOptionsPlist options.plist -exportPath out -allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
