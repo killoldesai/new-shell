@@ -28,16 +28,42 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { device: iphone, lang: en, part: 0, parts: 3 }
-          - { device: iphone, lang: en, part: 1, parts: 3 }
-          - { device: iphone, lang: en, part: 2, parts: 3 }
-          - { device: ipad, lang: en, part: 0, parts: 1, only: day }
+          - { device: ipad, lang: es, part: 0, parts: 2 }
+          - { device: ipad, lang: es, part: 1, parts: 2 }
+          - { device: iphone, lang: es, part: 0, parts: 1 }
+          - { device: ipad, lang: fr, part: 0, parts: 2 }
+          - { device: ipad, lang: fr, part: 1, parts: 2 }
+          - { device: iphone, lang: fr, part: 0, parts: 1 }
+          - { device: ipad, lang: de, part: 0, parts: 2 }
+          - { device: ipad, lang: de, part: 1, parts: 2 }
+          - { device: iphone, lang: de, part: 0, parts: 1 }
+          - { device: ipad, lang: pt-BR, part: 0, parts: 2 }
+          - { device: ipad, lang: pt-BR, part: 1, parts: 2 }
+          - { device: iphone, lang: pt-BR, part: 0, parts: 1 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: app-film }
       - name: Record
-        run: tar -xzf app.tgz && bash ci/film.sh ${{ matrix.device }} ${{ matrix.lang }} NewShell.app ${{ matrix.part }} ${{ matrix.parts }} ${{ matrix.only }}
+        run: tar -xzf app.tgz && bash ci/film.sh ${{ matrix.device }} ${{ matrix.lang }} NewShell.app ${{ matrix.part }} ${{ matrix.parts }} type,text,pick,hold,out,day
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "film-${{ matrix.device }}-${{ matrix.lang }}-${{ matrix.part }}", path: film, if-no-files-found: ignore }
+        with: { name: "raw-${{ matrix.device }}-${{ matrix.lang }}-${{ matrix.part }}", path: film, if-no-files-found: error, retention-days: 2, compression-level: 0 }
+  clips:
+    needs: film
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { device: [iphone, ipad], lang: [es, fr, de, pt-BR] }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "raw-${{ matrix.device }}-${{ matrix.lang }}-*", path: raw }
+      - name: Make the clips
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q; sudo apt-get install -yq ffmpeg; }
+          for t in raw/*/frames.tar; do tar -xf "$t"; done
+          mkdir out
+          for d in film/*/; do ffmpeg -v error -y -framerate 30 -i "$d%04d.jpg" -c:v libx264 -preset medium -crf 11 -pix_fmt yuv420p "out/$(basename "$d").mp4"; done
+          ls -la out; test "$(ls out | wc -l)" = 14
+      - uses: actions/upload-artifact@v4
+        with: { name: "film-${{ matrix.device }}-${{ matrix.lang }}", path: out }
