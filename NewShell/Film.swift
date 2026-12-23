@@ -32,6 +32,7 @@ enum Film {
         await clip("out", 6.5) { t in game.film(.hold, after: .home, item: nil, at: T.hold - 3 + t, clock: clock, line: hi, happy: false) }
         for days in [0, 3, 7, 14, 21, 30, 45, 60, 90] {
             game.store.begin(name: "", lastContact: Rules.adding(-days, to: game.store.today))
+            game.store.state.seen = [Tour.home.id] // no walkthrough in the video
             await clip("day\(days)", days == 90 ? 5 : 1.2) { t in
                 game.film(.home, after: .home, item: nil, at: 9 + t, clock: clock, line: tr("Look at you. Not texting."), happy: true)
             }
@@ -41,6 +42,7 @@ enum Film {
 
     private static func clip(_ name: String, _ seconds: Double, _ set: (Double) -> Void) async {
         let args = UserDefaults.standard, parts = max(1, args.integer(forKey: "parts")) // several Macs share the work
+        if let only = args.string(forKey: "only"), !name.hasPrefix(only) { return }
         count += 1
         guard count % parts == args.integer(forKey: "part") % parts else { return }
         let folder = URL.temporaryDirectory.appending(path: "film/\(name)")

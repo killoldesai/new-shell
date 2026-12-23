@@ -7,7 +7,7 @@ permissions: { contents: read }
 concurrency: { group: film26, cancel-in-progress: true }
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -16,23 +16,28 @@ jobs:
       - name: Build the app
         run: |
           set -o pipefail
-          xcodebuild build -project NewShell.xcodeproj -scheme NewShell -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|warning: .*NewShell|BUILD" || { tail -40 build.log; exit 1; }
+          xcodebuild build -project NewShell.xcodeproj -scheme NewShell -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|warning: .*NewShell|BUILD" || { tail -40 build.log; exit 1; }
           tar -czf app.tgz -C build/Build/Products/Debug-iphonesimulator NewShell.app
       - uses: actions/upload-artifact@v4
         with: { name: app-film, path: app.tgz, retention-days: 7 }
   film:
     needs: build
-    runs-on: macos-26
-    timeout-minutes: 45
+    runs-on: macos-26-intel
+    timeout-minutes: 75
     strategy:
       fail-fast: false
-      matrix: { device: [iphone, ipad], lang: [en], part: [0, 1] }
+      matrix:
+        include:
+          - { device: iphone, lang: en, part: 0, parts: 3 }
+          - { device: iphone, lang: en, part: 1, parts: 3 }
+          - { device: iphone, lang: en, part: 2, parts: 3 }
+          - { device: ipad, lang: en, part: 0, parts: 1, only: day }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: app-film }
       - name: Record
-        run: tar -xzf app.tgz && bash ci/film.sh ${{ matrix.device }} ${{ matrix.lang }} NewShell.app ${{ matrix.part }} 2
+        run: tar -xzf app.tgz && bash ci/film.sh ${{ matrix.device }} ${{ matrix.lang }} NewShell.app ${{ matrix.part }} ${{ matrix.parts }} ${{ matrix.only }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "film-${{ matrix.device }}-${{ matrix.lang }}-${{ matrix.part }}", path: film, if-no-files-found: ignore }
