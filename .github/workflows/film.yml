@@ -1,0 +1,38 @@
+# Records the real app animations for the App Store video.
+name: Film
+on:
+  push: { branches: [film] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: film, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the Xcode project
+        run: bash ci/project.sh
+      - name: Build the app
+        run: |
+          set -o pipefail
+          xcodebuild build -project NewShell.xcodeproj -scheme NewShell -destination "generic/platform=iOS Simulator" -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|warning: .*NewShell|BUILD" || { tail -40 build.log; exit 1; }
+          tar -czf app.tgz -C build/Build/Products/Debug-iphonesimulator NewShell.app
+      - uses: actions/upload-artifact@v4
+        with: { name: app-film, path: app.tgz, retention-days: 7 }
+  film:
+    needs: build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { device: [iphone, ipad], lang: [en] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: app-film }
+      - name: Record
+        run: tar -xzf app.tgz && bash ci/film.sh ${{ matrix.device }} ${{ matrix.lang }} NewShell.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "film-${{ matrix.device }}-${{ matrix.lang }}", path: film, if-no-files-found: ignore }

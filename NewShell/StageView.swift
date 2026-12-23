@@ -97,6 +97,7 @@ struct StageView: View {
         sheet = args.string(forKey: "sheet").flatMap(SheetKind.init)
         page = args.string(forKey: "page").flatMap(PageKind.init)
         guard args.string(forKey: "demo") != nil else { return }
+        if args.bool(forKey: "film") { Task { await Film.run(game) }; return }
         // Tells ci/shots.sh that the screen has settled: eight quarter seconds in a row without a stall.
         Task {
             var calm = 0, tries = 0

@@ -21,8 +21,9 @@ final class Game {
     var step = 0
     /// After a meal or Hold on, the walkthrough waits for a calmer moment.
     var tender = false
-    /// Stops time, for test screenshots.
-    @ObservationIgnored var freeze: Double?
+    /// Stops time, for test screenshots and the App Store video.
+    var freeze: Double?
+    @ObservationIgnored var freezeClock: Double?
 
     @ObservationIgnored private let opened = Date()
     @ObservationIgnored private var running: Task<Void, Never>?
@@ -41,7 +42,7 @@ final class Game {
     }
 
     func time(_ now: Date) -> Double { freeze ?? max(0, now.timeIntervalSince(started)) }
-    func clock(_ now: Date) -> Double { freeze ?? max(0, now.timeIntervalSince(opened)) }
+    func clock(_ now: Date) -> Double { freezeClock ?? freeze ?? max(0, now.timeIntervalSince(opened)) }
 
     func camera(_ t: Double) -> Camera {
         if calm { return mode == .eat && t >= T.back ? .of(.home) : .of(mode) } // cuts, never moves
@@ -212,6 +213,18 @@ final class Game {
         if mode == .write { text = UserDefaults.standard.string(forKey: "words") ?? "i miss you" }
         from = mode == .eat ? .of(item == nil ? .write : .pick) : .of(mode)
         previous = mode
+        freeze = t
+    }
+
+    /// One frame of the App Store video.
+    func film(_ mode: Mode, after: Mode, item id: String?, at t: Double, clock: Double, line: String, happy: Bool) {
+        self.mode = mode
+        previous = after
+        from = .of(after)
+        item = Food.all.first { $0.id == id }
+        self.line = item?.say ?? line
+        self.happy = happy
+        freezeClock = clock
         freeze = t
     }
     #endif
