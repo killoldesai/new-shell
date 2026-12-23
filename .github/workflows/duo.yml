@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { part: [duo-outer, duo-inner, duo-wide] }
+      matrix: { part: [duo-outer, store-duo-outer, store-duo-inner, duo-wide] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

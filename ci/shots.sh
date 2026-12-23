@@ -21,7 +21,7 @@ pose() { # opens, closes or turns iPhone Duo: angle, orientation
   sleep 10
   xcrun simctl io "$sim" enumerate > shots/displays.txt
   xcrun devicectl device info displays -d "$sim" --json-output shots/displays.json >/dev/null || true
-  screen=$(python3 -c 'import json;print(next(d["displayId"] for d in json.load(open("shots/displays.json"))["result"]["displays"] if d.get("active") and d.get("name","").startswith("LCD")))')
+  screen=$(python3 -c 'import json;print(next(d["displayId"] for d in json.load(open("shots/displays.json"))["result"]["displays"] if d.get("backlightState")=="activeOn" and d.get("name","").startswith("LCD")))')
   echo "display $screen"
 }
 shot() {

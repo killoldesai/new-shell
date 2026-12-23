@@ -134,6 +134,7 @@ struct ArrivePage: View {
     let store: Store
     @State private var sharing = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var size
 
     var body: some View {
         GeometryReader { geo in
@@ -158,8 +159,9 @@ struct ArrivePage: View {
             .frame(maxWidth: .infinity)
             .padding(EdgeInsets(top: 22, leading: 20, bottom: 12, trailing: 20))
             .background {
-                UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.dusk).ignoresSafeArea(edges: .bottom)
+                UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.dusk).ignoresSafeArea(edges: [.bottom, .horizontal])
             }
+            .ignoresSafeArea(edges: size == .regular ? .horizontal : []) // centered under the crab on iPhone Duo
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1) // the crab must stay in view
         .fullScreenCover(isPresented: $sharing) { SharePage(store: store) }

@@ -22,6 +22,7 @@ struct WelcomeView: View {
     let game: Game
     @State private var day = Rules.string(Date())
     @State private var name = ""
+    @Environment(\.horizontalSizeClass) private var size
     @FocusState private var naming: Bool
     @AccessibilityFocusState private var reading: Bool
 
@@ -89,8 +90,9 @@ struct WelcomeView: View {
         .frame(maxWidth: 560, alignment: .leading).frame(maxWidth: .infinity)
         .padding(EdgeInsets(top: 22, leading: 22, bottom: 12, trailing: 22))
         .background {
-            UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.dusk).ignoresSafeArea(edges: .bottom)
+            UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.dusk).ignoresSafeArea(edges: [.bottom, .horizontal])
         }
+        .ignoresSafeArea(edges: size == .regular ? .horizontal : []) // centered under the crab on iPhone Duo
     }
 
     private func go(_ next: Int) {
