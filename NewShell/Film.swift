@@ -7,6 +7,7 @@ import UIKit
 enum Film {
     static let fps = 30.0
     private static var clock = 0.0
+    private static var count = 0
 
     static func run(_ game: Game) async {
         let words = UserDefaults.standard.string(forKey: "words") ?? "i miss you"
@@ -22,8 +23,8 @@ enum Film {
             game.film(.eat, after: .write, item: nil, at: t, clock: clock, line: Food.paperLines[0], happy: false)
         }
         await clip("pick", 1.8) { t in game.film(.pick, after: .home, item: nil, at: t, clock: clock, line: hi, happy: false) }
-        for id in ["photo", "teddy", "tape", "phone"] {
-            await clip(id, id == "phone" ? T.end : 4.6) { t in
+        for id in ["photo", "teddy", "tape"] {
+            await clip(id, 3.6) { t in
                 game.film(.eat, after: .pick, item: id, at: t, clock: clock, line: "", happy: false)
             }
         }
@@ -39,6 +40,9 @@ enum Film {
     }
 
     private static func clip(_ name: String, _ seconds: Double, _ set: (Double) -> Void) async {
+        let args = UserDefaults.standard, parts = max(1, args.integer(forKey: "parts")) // several Macs share the work
+        count += 1
+        guard count % parts == args.integer(forKey: "part") % parts else { return }
         let folder = URL.temporaryDirectory.appending(path: "film/\(name)")
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         for i in 0..<Int((seconds * fps).rounded()) {
