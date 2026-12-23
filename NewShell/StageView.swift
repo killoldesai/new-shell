@@ -13,30 +13,32 @@ struct StageView: View {
     @Environment(\.accessibilityReduceMotion) private var calm
 
     var body: some View {
-        GeometryReader { geo in
-            let fit = Fit(geo.size)
-            TimelineView(.animation(minimumInterval: game.settled ? 1 / T.fps : nil, paused: game.freeze != nil)) { time in
-                let t = game.time(time.date)
-                ZStack {
-                    SceneView(game: game, fit: fit, t: t, clock: game.clock(time.date)) { sheet = .days }
-                    LinearGradient(colors: [.clear, Color(hex: 0x180C2C).opacity(0.78)], startPoint: .top, endPoint: .bottom)
-                        .frame(height: 210 * fit.s)
-                        .frame(maxHeight: .infinity, alignment: .bottom)
-                        .allowsHitTesting(false)
-                    words(fit, t)
-                    if game.mode == .home || game.mode == .eat {
-                        HomeControls(game: game, fit: fit, page: $page).opacity(homeOpacity(t))
-                            .allowsHitTesting(game.mode == .home)
-                            .accessibilityHidden(game.mode != .home)
+        GeometryReader { safe in
+            GeometryReader { geo in
+                let fit = Fit(geo.size)
+                TimelineView(.animation(minimumInterval: game.settled ? 1 / T.fps : nil, paused: game.freeze != nil)) { time in
+                    let t = game.time(time.date)
+                    ZStack {
+                        SceneView(game: game, fit: fit, t: t, clock: game.clock(time.date)) { sheet = .days }
+                        LinearGradient(colors: [.clear, Color(hex: 0x180C2C).opacity(0.78)], startPoint: .top, endPoint: .bottom)
+                            .frame(height: 210 * fit.s)
+                            .frame(maxHeight: .infinity, alignment: .bottom)
+                            .allowsHitTesting(false)
+                        words(fit, t)
+                        if game.mode == .home || game.mode == .eat {
+                            HomeControls(game: game, fit: fit, page: $page).opacity(homeOpacity(t))
+                                .allowsHitTesting(game.mode == .home)
+                                .accessibilityHidden(game.mode != .home)
+                        }
+                        if game.mode == .hold { HoldControls(game: game, fit: fit, done: t >= T.hold).opacity(seg(t, 0.3, 0.55)) }
+                        if showsPicker(t) { PickerView(game: game, fit: fit, t: t) }
+                        NoteView(game: game, fit: fit, t: t, side: safe.safeAreaInsets.trailing)
                     }
-                    if game.mode == .hold { HoldControls(game: game, fit: fit, done: t >= T.hold).opacity(seg(t, 0.3, 0.55)) }
-                    if showsPicker(t) { PickerView(game: game, fit: fit, t: t) }
-                    NoteView(game: game, fit: fit, t: t)
+                    .frame(width: geo.size.width, height: geo.size.height)
                 }
-                .frame(width: geo.size.width, height: geo.size.height)
             }
+            .ignoresSafeArea()
         }
-        .ignoresSafeArea()
         .overlay { if game.mode == .welcome { WelcomeView(game: game).transition(.identity) } }
         .tour(.home, store: game.store, ready: game.mode == .home && !game.tender && page == nil && sheet == nil && pageAfterSheet == nil)
         .overlay {
@@ -321,6 +323,8 @@ struct NoteView: View {
     @Bindable var game: Game
     let fit: Fit
     let t: Double
+    /// Room for the clock, which iPhone Duo shows at the side.
+    let side: CGFloat
     @FocusState private var typing: Bool
 
     /// nil when the note is not on screen.
@@ -376,7 +380,8 @@ struct NoteView: View {
         .background(TornPaper().fill(Color(hex: 0xF3E4C6)).shadow(color: .black.opacity(0.35), radius: 8, y: 5))
         .environment(\.colorScheme, .light)
         .frame(maxWidth: fit.wide ? 440 : 345)
-        .padding(.horizontal, 24)
+        .padding(.leading, 24)
+        .padding(.trailing, side > 0 && fit.size.width < 440 + 2 * side ? side + 6 : 24)
     }
 }
 

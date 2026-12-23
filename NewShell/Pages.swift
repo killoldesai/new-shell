@@ -22,7 +22,6 @@ struct WelcomeView: View {
     let game: Game
     @State private var day = Rules.string(Date())
     @State private var name = ""
-    @Environment(\.horizontalSizeClass) private var size
     @FocusState private var naming: Bool
     @AccessibilityFocusState private var reading: Bool
 
@@ -92,7 +91,7 @@ struct WelcomeView: View {
         .background {
             UnevenRoundedRectangle(topLeadingRadius: 28, topTrailingRadius: 28).fill(Color.dusk).ignoresSafeArea(edges: [.bottom, .horizontal])
         }
-        .ignoresSafeArea(edges: size == .regular ? .horizontal : []) // centered under the crab on iPhone Duo
+        .ignoresSafeArea(edges: .horizontal) // the clock at the side of iPhone Duo is higher up
     }
 
     private func go(_ next: Int) {
@@ -126,6 +125,7 @@ struct DaysSheet: View {
             })
         }
         .scrollBounceBehavior(.basedOnSize)
+        .ignoresSafeArea(edges: .horizontal) // the clock at the side of iPhone Duo is higher up
         .foregroundStyle(Color.ink)
         .presentationDetents([.height(height)])
         .presentationBackground(Color.cream)
