@@ -30,6 +30,26 @@ jobs:
         run: tar -czf app.tgz -C build/Build/Products/Debug-iphonesimulator NewShell.app
       - uses: actions/upload-artifact@v4
         with: { name: app, path: app.tgz, retention-days: 3 }
+
+  test:
+    runs-on: macos-26-intel
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the Xcode project
+        run: bash ci/project.sh
+      - name: Choose a simulator
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c '
+          import json,sys
+          d=[(r,x) for r,l in json.load(sys.stdin)["devices"].items() if "iOS" in r for x in l if x["name"].startswith("iPhone")]
+          d.sort(key=lambda p:([int(n) for n in p[0].split("iOS-")[1].split("-")], "Pro" in p[1]["name"]))
+          print(d[-1][1]["udid"])')
+          echo "SIM=$id" >> "$GITHUB_ENV"
+      - name: Build the app and its tests
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project NewShell.xcodeproj -scheme NewShell -destination "id=$SIM" -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|warning: .*NewShell|Test Case|TEST|BUILD" || { tail -40 build.log; exit 1; }
       - name: Test
         timeout-minutes: 15
         run: |
@@ -77,7 +97,6 @@ jobs:
 
   pictures:
     needs: build
-    if: ${{ !cancelled() }} # also when only a test failed
     runs-on: macos-26-intel
     timeout-minutes: 40
     strategy:

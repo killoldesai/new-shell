@@ -55,6 +55,7 @@ final class WidgetTests: XCTestCase {
         func look(_ lock: Bool) -> WidgetLook { WidgetLook(crab, unlocked: false, today: "2026-12-22", lockScreen: lock) }
         XCTAssertEqual(look(false).count, 12)
         XCTAssertEqual(look(false).toNext, 5.0 / 7, accuracy: 0.001)
+        XCTAssertEqual(WidgetLook(CrabState(lastContactDate: "2026-12-01"), unlocked: false, today: "2026-12-22", lockScreen: false).toNext, 1, "a shell is waiting")
         crab.homeWidgets = false
         XCTAssertTrue(look(false).resting)
         XCTAssertFalse(look(true).resting)

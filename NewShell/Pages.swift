@@ -320,6 +320,7 @@ struct SettingsPage: View {
     @State private var colours = false
     @State private var widgets = false
     @FocusState private var naming: Bool
+    @Environment(\.dynamicTypeSize) private var size
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 
@@ -348,9 +349,14 @@ struct SettingsPage: View {
                     }
                     .buttonStyle(.plain).accessibilityElement(children: .combine)
                     line
-                    DatePicker("Last contact", selection: dayBinding({ store.state.lastContactDate }, {
-                        store.state = Rules.correctDate(store.state, to: $0)
-                    }), in: ...Date(), displayedComponents: .date).frame(minHeight: 56)
+                    sideBySide(size).callAsFunction {
+                        Text("Last contact").accessibilityHidden(true)
+                        if !size.isAccessibilitySize { Spacer() }
+                        DatePicker("Last contact", selection: dayBinding({ store.state.lastContactDate }, {
+                            store.state = Rules.correctDate(store.state, to: $0)
+                        }), in: ...Date(), displayedComponents: .date).labelsHidden()
+                    }
+                    .frame(minHeight: 56).padding(.vertical, size.isAccessibilitySize ? 10 : 0)
                 }
                 .spot(.look)
                 group {

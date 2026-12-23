@@ -4,19 +4,33 @@ set -euo pipefail
 # Usage: shots.sh phone|small|pad|store-iphone|store-ipad NewShell.app
 part="$1"; app="$2"; id=app.newshell.crab
 mkdir -p shots
-start() { # a new simulator of the newest kind that matches
-  local kind; kind=$(xcrun simctl list devicetypes | grep -E "$1" | tail -1 | sed -E 's/.*\((com[^)]*)\).*/\1/')
+start() { # a new simulator of the first kind that matches
+  local kind; kind=$(xcrun simctl list devicetypes | grep -E "$1" | head -1 | sed -E 's/.*\((com[^)]*)\).*/\1/')
   sim=$(xcrun simctl create shots "$kind")
   xcrun simctl boot "$sim"
   xcrun simctl bootstatus "$sim" -b
   xcrun simctl install "$sim" "$app"
+  data=$(xcrun simctl get_app_container "$sim" "$id" data)
 }
-BIG="iPhone .*Pro Max" SMALL="iPhone SE \(3rd generation\)" PAD="iPad (Pro|Air) .*13-inch"
+BIG="iPhone 1[67] Pro Max" SMALL="iPhone SE \(3rd generation\)" PAD="iPad Pro .*13-inch"
 shot() {
   local name="$1"; shift
+  local ready="$data/tmp/ready" png="shots/$name.png" try
+  rm -f "$ready"
   xcrun simctl launch --terminate-running-process "$sim" "$id" "$@" >/dev/null
-  sleep 3
-  xcrun simctl io "$sim" screenshot "shots/$name.png" >/dev/null
+  for try in $(seq 90); do [ -f "$ready" ] && break; sleep 0.5; done
+  [ -f "$ready" ] || echo "$name: never settled"
+  for try in 1 2 3 4 5 6; do
+    sleep 1
+    xcrun simctl io "$sim" screenshot "$png" >/dev/null 2>&1
+    full "$png" && return
+  done
+  echo "$name: blank picture"; blank=1
+}
+blank=0
+full() { # an empty launch screen packs into far fewer bytes than any real screen
+  local w h; w=$(sips -g pixelWidth "$1" | awk '/pixelWidth/{print $2}'); h=$(sips -g pixelHeight "$1" | awk '/pixelHeight/{print $2}')
+  [ $(($(stat -f %z "$1") * 1000)) -gt $((w * h * 35)) ]
 }
 some() {
   shot "$1-welcome" -demo welcome -t 2
@@ -108,3 +122,4 @@ store-iphone) start "$BIG"; stores iphone ;;
 store-ipad) start "$PAD"; stores ipad ;;
 *) echo "unknown part $part"; exit 1 ;;
 esac
+[ "$blank" = 0 ]

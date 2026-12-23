@@ -96,6 +96,18 @@ struct StageView: View {
         let args = UserDefaults.standard
         sheet = args.string(forKey: "sheet").flatMap(SheetKind.init)
         page = args.string(forKey: "page").flatMap(PageKind.init)
+        guard args.string(forKey: "demo") != nil else { return }
+        // Tells ci/shots.sh that the screen has settled: eight quarter seconds in a row without a stall.
+        Task {
+            var calm = 0, tries = 0
+            while calm < 8, tries < 120 {
+                let start = Date()
+                try? await Task.sleep(for: .milliseconds(250))
+                calm = Date().timeIntervalSince(start) < 0.5 ? calm + 1 : 0
+                tries += 1
+            }
+            try? Data().write(to: URL.temporaryDirectory.appending(path: "ready"))
+        }
         #endif
     }
 
@@ -212,7 +224,7 @@ struct HomeControls: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(game.store.status.nextLine).font(.system(size: letters * fit.buttons, weight: .medium)).foregroundStyle(Color.cream)
                             .multilineTextAlignment(.leading).lineLimit(3).minimumScaleFactor(0.8)
-                        Bar(value: game.store.status.toNext, height: 4)
+                        Bar(value: game.store.status.nextBar, height: 4)
                     }
                     .padding(.horizontal, 12).padding(.vertical, 8)
                     .frame(width: fit.lineWidth, alignment: .leading)

@@ -71,6 +71,9 @@ struct Status: Equatable {
         return Double(progress.totalDays - from) / Double(to - from)
     }
 
+    /// The bar beside nextLine: full while a shell waits to be unlocked.
+    var nextBar: Double { progress.shell > homeShell ? 1 : toNext }
+
     var nextLine: String {
         if progress.shell > homeShell { return tr("The \(Rules.shells[progress.shell - 1].name) is ready") }
         guard progress.shell < Rules.shells.count else { return tr("You reached the pearl palace") }

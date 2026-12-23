@@ -23,7 +23,7 @@ struct WidgetLook: Equatable {
     }
 
     var count: Int? { days ? status?.progress.currentDays : nil }
-    var toNext: Double { status?.toNext ?? 0 }
+    var toNext: Double { status?.nextBar ?? 0 }
     var words: String {
         guard let status else { return tr("Open New Shell") }
         return days ? status.nextLine : tr("\(name) is home")
