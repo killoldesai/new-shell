@@ -120,6 +120,9 @@ enum Rules {
         return Progress(currentDays: current, totalDays: total, shell: shells.filter { $0.days <= total }.count)
     }
 
+    /// A new shell can also arrive soon after contact, because total days stay. That is no time to ask for a rating.
+    static func goodTimeToRate(_ p: Progress) -> Bool { p.shell > 1 && p.currentDays >= 3 }
+
     /// Real contact: keep the days earned, start again today. Necessary contact never calls this.
     static func recordContact(_ s: CrabState, today: String) -> CrabState {
         var n = s

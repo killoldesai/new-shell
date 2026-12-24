@@ -66,6 +66,7 @@ Sounds|Sonidos|Sons|Töne|Sons
 Need real support?|¿Necesitas apoyo de verdad?|Besoin d'une vraie aide ?|Brauchst du echte Hilfe?|Precisa de apoio de verdade?
 Find someone to talk to, free, in your country. In danger now? Call your local emergency number.|Encuentra con quién hablar, gratis, en tu país. ¿Estás en peligro ahora? Llama al número de emergencias local.|Trouve quelqu'un à qui parler, gratuitement, dans ton pays. En danger maintenant ? Appelle le numéro d'urgence local.|Finde kostenlos jemanden zum Reden in deinem Land. Gerade in Gefahr? Ruf den örtlichen Notruf an.|Encontre alguém para conversar, de graça, no seu país. Em perigo agora? Ligue para o número de emergência local.
 Privacy|Privacidad|Confidentialité|Datenschutz|Privacidade
+Rate New Shell|Valorar New Shell|Noter New Shell|New Shell bewerten|Avaliar o New Shell
 Restore purchase|Restaurar compra|Restaurer l'achat|Kauf wiederherstellen|Restaurar compra
 All shells are open.|Todas las conchas están abiertas.|Toutes les coquilles sont ouvertes.|Alle Häuser sind offen.|Todas as conchas estão abertas.
 Delete everything|Borrar todo|Tout supprimer|Alles löschen|Apagar tudo

@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 enum SheetKind: String, Identifiable { case days, contact; var id: String { rawValue } }
@@ -9,6 +10,8 @@ struct StageView: View {
     @State private var sheet: SheetKind?
     @State private var page: PageKind?
     @State private var pageAfterSheet: PageKind?
+    @State private var arrived = false
+    @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var phase
     @Environment(\.accessibilityReduceMotion) private var calm
 
@@ -51,7 +54,7 @@ struct StageView: View {
         .sheet(item: $sheet, onDismiss: { page = pageAfterSheet; pageAfterSheet = nil }) { kind in
             DaysSheet(game: game, kind: kind) { pageAfterSheet = .shells; sheet = nil }
         }
-        .fullScreenCover(item: $page, onDismiss: { checkArrival() }) { kind in
+        .fullScreenCover(item: $page, onDismiss: { checkArrival(); askForRating() }) { kind in
             switch kind {
             case .shells: ShellsPage(store: game.store, shop: game.shop)
             case .settings: SettingsPage(game: game)
@@ -67,6 +70,7 @@ struct StageView: View {
         .onOpenURL { url in
             guard url.host() == "hold", game.store.saved != nil else { return }
             if page == .arrive { game.store.state.seenShell -= 1 } // shown again later
+            arrived = false
             sheet = nil
             pageAfterSheet = nil
             page = nil
@@ -90,7 +94,18 @@ struct StageView: View {
     /// The new shell moment waits for the home screen, so it never interrupts an urge.
     private func checkArrival() {
         guard game.mode == .home, game.freeze == nil, page == nil, sheet == nil, pageAfterSheet == nil else { return }
-        if game.store.takeArrival() { page = .arrive }
+        if game.store.takeArrival() { page = .arrive; arrived = true }
+    }
+
+    /// Only after the new shell moment, and never during an urge or soon after contact. Apple limits how often it shows.
+    private func askForRating() {
+        guard arrived, page == nil else { return }
+        arrived = false
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            guard game.mode == .home, !game.tender, page == nil, sheet == nil, Rules.goodTimeToRate(game.store.progress) else { return }
+            requestReview()
+        }
     }
 
     private func openDemoPage() {

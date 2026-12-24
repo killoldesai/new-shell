@@ -1,6 +1,7 @@
 import SwiftUI
 
 private let helpURL = URL(string: "https://findahelpline.com")!
+private let rateURL = URL(string: "https://apps.apple.com/app/id6850697788?action=write-review")!
 
 /// Turns a saved "YYYY-MM-DD" into a date for the pickers.
 private func dayBinding(_ get: @escaping () -> String, _ set: @escaping (String) -> Void) -> Binding<Date> {
@@ -415,6 +416,11 @@ struct SettingsPage: View {
                 }
                 .spot(.help)
                 group {
+                    Link(destination: rateURL) {
+                        Text("Rate New Shell").frame(maxWidth: .infinity, minHeight: 56, alignment: .leading).contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    line
                     Button { Task { await game.shop.restore() } } label: {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Restore purchase")

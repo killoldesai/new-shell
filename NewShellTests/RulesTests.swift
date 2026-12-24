@@ -131,6 +131,16 @@ final class RulesTests: XCTestCase {
         XCTAssertFalse(store.takeArrival())
     }
 
+    func testRatingIsAskedOnlyAtAGoodTime() {
+        let ten = at("2026-12-12") // ten days without contact
+        XCTAssertTrue(Rules.goodTimeToRate(Rules.progress(ten, today: "2026-12-22")))
+        XCTAssertFalse(Rules.goodTimeToRate(Rules.progress(at("2026-12-20"), today: "2026-12-22")), "still in the first shell")
+        let contact = Rules.recordContact(ten, today: "2026-12-22")
+        XCTAssertFalse(Rules.goodTimeToRate(Rules.progress(contact, today: "2026-12-22")), "contact today")
+        XCTAssertFalse(Rules.goodTimeToRate(Rules.progress(contact, today: "2026-12-24")), "contact two days ago")
+        XCTAssertTrue(Rules.goodTimeToRate(Rules.progress(contact, today: "2026-12-25")))
+    }
+
     func testEveryHomeHasPicturesAndRoom() {
         for i in 1...Rules.shells.count {
             XCTAssertNotNil(UIImage(named: "home\(i)"))
